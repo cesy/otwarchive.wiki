@@ -1,0 +1,3 @@
+Welcome to the otwarchive wiki!
+
+You are very welcome to submit drive-by patches/pull requests. You can find our [[Commit Policy]] and [[Coding Standards]] on this wiki. If you'd like to get more involved, fill in the form at [http://transformativeworks.org/contact/volunteers%20and%20recruiting www.transformativeworks.org/contact/volunteers and recruiting] with your username and email address, saying you'd like to join the coders' mailing list. Our bug tracking database can be found at [http://code.google.com/p/otwarchive/issues/list Google Code otwarchive].
