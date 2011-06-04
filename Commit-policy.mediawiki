@@ -1,7 +1,7 @@
 ==Scary Legal Stuff==
 
 * Please be aware that any code you commit to our projects becomes the property of the OTW and will be licensed under [http://creativecommons.org/licenses/GPL/2.0/ The GNU General Public License]. No take-backs. :) Don't commit code if you're not willing for it to be shared forever! 
-* Never commit code you didn't write yourself or code that doesn't have a suitable license. If you are adding code written by someone else (for instance a third-party Rails plugin), it must have been released under a license that is the same or *more* permissive than our own license. [list of what common open-source licenses are ok/not ok] Please do specify in your commit message how the plugin is licensed. 
+* Never commit code you didn't write yourself or code that doesn't have a suitable license. If you are adding code written by someone else (for instance a third-party Rails plugin), it must have been released under a license that is the same or *more* permissive than our own license. Please do specify in your commit message how the plugin is licensed. 
 * Never remove licensing info from code.
 * Never use a decompiler or disassembler to look at proprietary code.
 
@@ -9,7 +9,7 @@
 
 * One thing at a time. Don't commit unrelated changes together, or a change and a fix at the same time.
 * Make sure that you are committing only the files you need.
-* Make sure your code matches the Coding Standards.
+* Make sure your code matches the [[Coding Standards]].
 * Send in your code as a pull request on Github.
 
 ==Commit Steps==
