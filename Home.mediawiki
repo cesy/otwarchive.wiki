@@ -1,9 +1,9 @@
 Welcome to the otwarchive wiki!
 
-You are very welcome to submit drive-by patches/pull requests. You can find our [[Commit Policy]] and [[Coding Standards]] on this wiki.
+You are very welcome to submit drive-by patches/pull requests for the AO3 software. You can find our [[Commit Policy]] and [[Coding Standards]] on this wiki.
 
 Our bug tracking database can be found at [http://code.google.com/p/otwarchive/issues/list Google Code otwarchive].
 
-If you'd like to get more involved, fill in the form at [http://transformativeworks.org/contact/volunteers%20and%20recruiting www.transformativeworks.org/contact/volunteers and recruiting] with your username and email address, saying you'd like to join the coders' mailing list.
+If you'd like to get more involved, fill in the form at [http://transformativeworks.org/contact/volunteers%20and%20recruiting www.transformativeworks.org/contact/volunteers and recruiting] with your username and email address, saying you'd like to join the coders' mailing list. That doesn't commit you to anything, but means you can then get a hosted development environment, and will hear useful news.
 
-Instructions for getting the Archive running on your machine can be found at [http://code.google.com/p/otwarchive/wiki/SetupLinux Google Code], but this is fairly difficult, so we also offer a hosted environment - fill in the form above to get one.
+Tips for getting the Archive running on your machine can be found at [[Setting up the OTW archive software on Linux]].
