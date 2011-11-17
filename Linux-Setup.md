@@ -1,6 +1,6 @@
 # Setting up the OTW archive software on Linux
 
-*(Please note: We do not expect volunteer coders to get through this on their own. We offer a much simpler setup and beginner friendly tutorials for our coders.)*
+*(Please note: We do not expect all volunteer coders to get through this on their own. We offer a much simpler setup and beginner friendly tutorials for our coders - just [http://transformativeworks.org/contact/volunteers%20and%20recruiting contact us] for help.)*
 
 This guide is intended for people who who want to set up the archive software for development purposes and who are experienced with Linux; i.e. know how to use the package manager and the command line. It was tested on Debian Squeeze; package names might differ sligthly for other Linux distributions.
 
@@ -98,7 +98,7 @@ To start with an empty databse, use
 rake db:schema:load
 ```
  
-*(TODO: Can you still use the seed data?)*
+*(TODO: Can you still use the seed data? rake db:otwseed used to work, but we haven't tried it in a while)*
 
 To create an admin account, run
 
