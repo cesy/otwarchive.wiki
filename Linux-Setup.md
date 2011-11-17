@@ -1,6 +1,6 @@
 # Setting up the OTW archive software on Linux
 
-*(Please note: We do not expect all volunteer coders to get through this on their own. We offer a much simpler setup and beginner friendly tutorials for our coders - just [http://transformativeworks.org/contact/volunteers%20and%20recruiting contact us] for help.)*
+*(Please note: We do not expect all volunteer coders to get through this on their own. We offer a much simpler setup and beginner friendly tutorials for our coders - just [contact us](http://transformativeworks.org/contact/volunteers%20and%20recruiting) for help.)*
 
 This guide is intended for people who who want to set up the archive software for development purposes and who are experienced with Linux; i.e. know how to use the package manager and the command line. It was tested on Debian Squeeze; package names might differ sligthly for other Linux distributions.
 
@@ -211,3 +211,5 @@ ln -s ~/gem1.9.2-p0/bin/ruby ~/bin/gem1.9.2
 Now, if you have `~/bin` in your `$PATH` environment variable, you can just type ruby1.9.2 wherever you are, and you can still access your original Ruby installation by just typing ruby.
 
 Now you can proceed with the above installation of the archive software, Rails etc. Just follow the advice about non-default Ruby versions. The executable for rails and bundle will end up in in `~/ruby1.9.2-p0/bin/rails` and `~/ruby1.9.2-p0/bin/bundle`.
+
+Further tips and tricks can be found at [[Install notes]]
