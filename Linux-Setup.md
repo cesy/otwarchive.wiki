@@ -84,7 +84,7 @@ As normal user, go to the otwarchive-read-only directory. You should see a file 
 password: secret
 ```
 
-Now you need to create the database schema in the database:
+If you have stuck to default settings, it won't be necessary, but if you run into difficulties you may need to specify the socket in this file as well. Now you need to create the database schema in the database:
 
 ```
 rake1.9.1 db:create:all
