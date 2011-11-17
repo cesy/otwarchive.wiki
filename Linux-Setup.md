@@ -1,11 +1,11 @@
-= Setting up the OTW archive software on Linux =
+# Setting up the OTW archive software on Linux
 
 *(Please note: We do not expect volunteer coders to get through this on their own. We offer a much simpler setup and beginner friendly tutorials for our coders.)*
 
 This guide is intended for people who who want to set up the archive software for development purposes and who are experienced with Linux; i.e. know how to use the package manager and the command line. It was tested on Debian Squeeze; package names might differ sligthly for other Linux distributions.
 
 
-== Getting the source code ==
+## Getting the source code
 
 First of all, we need to get the sourcecode; it is located at Github and managed by a version control system which is called git. To download the sourcecode, you need to install a git client. As root, execute
 
@@ -22,7 +22,7 @@ git clone git://github.com/otwcode/otwarchive.git otwarchive-read-only
 You will see what files will be downloaded, it will take a while until the whole repository is completely downloaded to your hard drive. When the command is finished, you will have a directory otwarchive-read-only which contains the source code. If you want, you can already look around!
 
 
-== Getting the required software to run the archive ==
+## Getting the required software to run the archive
 
 Now for the interesting part: Getting the archive to run on our own machine! We will need a full Ruby >= 1.9.1 and MySQL >= 5.0 setup, as well as some additional libraries.
 
@@ -76,7 +76,7 @@ bundle install
 }}}
 
 
-== Configuring the archive ==
+## Configuring the archive
 
 As normal user, go to the otwarchive-read-only directory. You should see a file config/database.example, open it with an Editor and save it to `config/database.yml`. At the top of the file there's a line where you should enter the root password you had to choose when installing MySQL; the line should look something like this:
 
@@ -116,7 +116,7 @@ script/create_admin.rb
 
 
 
-== Starting the archive ==
+## Starting the archive
 
 
 Now, still as normal user and in the otwarchive-read-only directory, start the archive
@@ -146,7 +146,7 @@ If you want to check the mails the archive would send (for example to create new
 *If you made it thus far, we would love for you to join us! ;-)*
 
 
-== Updating ==
+## Updating
 
 In the future, the source code will be changed by the developers, and you, of course, want to have those updates, too. Change to the source directory and run the update command to check for new stuff (as normal user):
 
@@ -163,7 +163,7 @@ rake1.9.1 after
 }}}
 
 
-== Appendix: Compiling Ruby ==
+## Appendix: Compiling Ruby
 
 It's preferable to use Ruby packages that come with your Linux distro, but if for some reason those cause problems (too old, bugs, ...), you'll have to compile Ruby yourself.
 
