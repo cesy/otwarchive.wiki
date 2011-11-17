@@ -6,4 +6,4 @@ Our bug tracking database can be found at [http://code.google.com/p/otwarchive/i
 
 If you'd like to get more involved, fill in the form at [http://transformativeworks.org/contact/volunteers%20and%20recruiting www.transformativeworks.org/contact/volunteers and recruiting] with your username and email address, saying you'd like to join the coders' mailing list. That doesn't commit you to anything, but means you can then get a hosted development environment, and will hear useful news.
 
-Tips for getting the Archive running on your machine can be found at [[Setting up the OTW archive software on Linux]].
+Tips for getting the Archive running on your machine can be found at [[Linux setup]].
