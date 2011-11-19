@@ -27,3 +27,7 @@
 * After you have created a migration and it has been tested, run
  rake schema:dump
 and commit the resultant db/schema.rb file
+
+==Merging==
+
+Right now, Naomi, Sidra and Elz are doing code review and then merging everybody else's stuff. Any coders with merge permissions are welcome to review/merge senior coders' pull requests. Drive-by code review and discussion of anybody else's code is always welcome - we can all learn more - but please remember to keep it constructive.
