@@ -1,0 +1,97 @@
+# Setting up the OTW archive software on OS X Lion
+
+These instructions assume you are comfortable with your shell of choice. They also assume that you've installed X Code and therefore have the gnu toolchain. None of this needs to be run as root.
+
+__1.__ Install [homebrew](http://mxcl.github.com/homebrew/) or some other package manager. These instructions assume you have installed brew. To get brew:
+
+	/usr/bin/ruby -e "$(curl -fsSL https://raw.github.com/gist/323731)"
+
+__2.__ You'll need a more recent ruby than the one Lion comes with. There are two competing ways of managing ruby environments on Unixes these days: [rbenv](https://github.com/sstephenson/rbenv) and [rvm](http://beginrescueend.com/). If you're already using one of these, you're done. If not, you'll need to install one and get yourself rubied up. These instructions assume you're using [rbenv](https://github.com/sstephenson/rbenv). To install via brew:
+
+	brew install rbenv rbenv-gemset ruby-build
+
+Follow the setup instructions on the rbenv page to get it into your shell environment. Then run rbenv to install a recent ruby. For instance:
+
+	rbenv install 1.9.2-p290
+	rbenv rehash
+
+__3.__ Install git and some other software prerequisites:
+
+	brew install git imagemagick sphinx redis mysql
+
+Follow the brew startup instructions for both redis & mysql-- just copy and paste to set up the launch control daemon configs. Then follow the instructions for setting up mysql databases. Mysql is the most annoying of the packages you have to deal with here, but the brew instructions work. Make a note of the user name and password you've used to set up mysql.
+
+__4.__ You can now simply clone the source if you want:
+
+	git clone https://github.com/otwcode/otwarchive.git
+
+If you want to participate in the project and send them pull requests the easy way, you should probably instead make yourself an account on [github](https://github.com/) if you don't already have one. [Fork the repo](https://github.com/otwcode/otwarchive/fork)! Get a copy of your repo locally using either the [excellent GitHub for Mac client](http://mac.github.com/) or the command line:
+
+	git clone git@github.com:YOURGITHUB/otwarchive.git
+	git remote add upstream git://github.com/otwcode/otwarchive.git
+
+You add the original repository as a remote so you can track changes made to official repo.
+
+__5.__ cd to the project directory. You're now looking at a typical rails app. It uses bundler to manage dependencies, so you can install those easily:
+
+	gem install bundler
+	rbenv rehash
+	bundle install
+
+__6.__ Configure mysql.
+
+	cp config/database.example config/database.yml
+
+Edit the database.yml file and give it the mysql user/pass combo you'd like it to use. Test that your setup is working by running the rake tasks to build the db tables:
+
+	bundle exec rake db:create:all
+	bundle exec rake db:schema:load
+	bundle exec rake db:migrate	
+
+__7.__ Configure redis.
+
+	cp config/redis.example config/redis.yml
+	
+If you're not already using redis in other projects, move to the next step. If you are, read on.
+
+Unfortunately the redis initialization forces you to set up redis using a 'hostname:port' string instead of just taking a hash like you might expect. This doesn't let you specify which redis database to use, which if you're already got data in a redis instance is unacceptable. Let's fix that.
+
+Edit `config/initializers/gem-plugin_config/redis.rb`. Replace these two lines:
+
+	redis_host, redis_port = redis_config[rails_env].split(":")
+	$redis = Redis.new(:host => redis_host, :port => redis_port)
+
+With this one:
+
+	$redis = Redis.new(redis_config[rails_env])
+
+Put something like this into your `redis.yml`. Your db numbers might vary.
+
+	test:
+		:host: localhost
+		:port: 6379
+		:db: 17
+	development:
+		:host: localhost
+		:port: 6379
+		:db: 16
+	production:
+		:host: localhost
+		:port: 6379
+		:db: 16
+
+__8.__ Edit `config/local.yml` and add anything to it that you want to change from `config/config.yml`. The file must be present even if empty.
+
+__9.__ Run the app:
+
+	bundle exec rails server
+
+You might now need to fix a yaml engine problem. If rails eventually exits with a yaml/psych parse error, edit `config/boot.rb` and add this line after Bundler.setup:
+
+	YAML::ENGINE.yamler = 'syck'
+
+Newer versions of ruby are using a yaml engine that doesn't allow symbols in yaml files, and the otw localization files are full of symbols. The syck engine is tolerant of symbols. Another way to solve this problem is to use rbenv to install an older ruby. 1.9.0 and 1.9.1 should work, but will have bugs fixed in later versions of ruby.
+	
+You can now visit [http://localhost:3000/](http://localhost:3000/) in your browser of choice and see an empty local archive.
+
+__10.__ Now that you know you have a working install, you can install [Pow](http://pow.cx/) and use nicer urls like http://otwarchive.dev/ . Recommended for anybody working on more than one rack app project at a time.
