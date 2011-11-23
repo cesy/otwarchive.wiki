@@ -7,9 +7,9 @@ This is part of the Getting Started tutorial for Ruby on Rails Coders.
 ## Index:
 1. Getting Started
 2. Software Overview For Coders
-3a. Setting Up Your Webdev - Mac OS X
-3b. Setting Up Your Webdev - Windows
-3c. Setting Up Your Webdev - Linux
+3. Setting Up Your Webdev - Mac OS X
+3. Setting Up Your Webdev - Windows
+3. Setting Up Your Webdev - Linux
 4. Testing Your Rails Setup
 5. Getting Started With Google Code and Git
 6. Coding Practice: otwtraining Project
