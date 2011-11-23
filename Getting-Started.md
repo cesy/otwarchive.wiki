@@ -25,6 +25,7 @@ First of all, we also highly recommend the tutorials at [Rails for Zombies](http
 ## Requirements
 ### Hardware
 To work on the archive, you will need a computer with:
+
 * A network connection (broadband is nicer but even a relatively slow connection can work if you are patient)
 * At least 512MB of RAM (any modern laptop or desktop will have this, but not all netbooks)
 * At least 2GB of free hard drive space
@@ -32,6 +33,7 @@ To work on the archive, you will need a computer with:
 ### Operating System
 
 Your operating system should be one of:
+
 * Windows 2003, Windows XP, Windows Vista, or Windows 7 (32 and 64-bit).
 * Mac OS X Tiger (10.4) or later.
 * Linux: Ubuntu 7.10+ or Fedora Core 9+ will be easiest although other versions may work as well.
@@ -39,6 +41,7 @@ Your operating system should be one of:
 ### Software
 
 You will need to have/install the following software:
+
 * A good text editor
 * A command-line console program with ssh (Secure Shell) capability
 * The Dropbox syncing software
