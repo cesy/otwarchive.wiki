@@ -2,7 +2,7 @@ Welcome aboard! This introductory path is for OTW Coders, and will get you up to
 
 This is part of the Getting Started tutorial for Ruby on Rails Coders.
 
-(This is a copy of the tutorial available on our internal wiki - that version is more likely to be up to date. Contact Volunteers & Recruiting for access.)
+(This is a copy of the tutorial available on our internal wiki - that version is more likely to be up to date. [Contact Volunteers & Recruiting](http://transformativeworks.org/contact/volunteers%20and%20recruiting) for access.)
 
 ## Index:
 1. Getting Started
