@@ -29,7 +29,7 @@ Now for the interesting part: Getting the archive to run on our own machine! We 
 The following packages need to be installed (as root):
 
 ```
-aptitude install git ruby1.9.1 ruby1.9.1-dev mysql-server libmysqld-dev libmysqlclient-dev libxml2-dev libxslt-dev
+aptitude install git ruby1.9.1 ruby1.9.1-dev mysql-server libmysqld-dev libmysqlclient-dev libxml2-dev libxslt-dev redis-server
 ```
 
 (If your distribution's default Ruby version is 1.9.1 or higher, you can omit the version number and go with whatever your distribution provides. On Debian Squeeze, however, 1.8 is the default and you might not be able to deinstall it if other installed programs depend on it, and 1.9.1 is the latest version. In this case, you have to be careful always to use the right Ruby version, i.e. >= 1.9.1)
