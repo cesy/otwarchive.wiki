@@ -52,6 +52,6 @@ You will need to have/install the following software:
 
 You will also need a "webdev" or web development setup. This is an account on our servers that lets you run and test your code in a setup very much like the actual setup of the archive. We explain how to get this in the next steps of this tutorial. You will need to have signed up via the Volunteers & Recruiting contact form for this.
 
-(Side note: it is also possible to set up the archive to run on your personal computer as a local copy. However, we don't support this officially anymore because it leads to incompatibilities and therefore headaches. If you want to experiment with setting one up, though, feel free! Our [[Linux setup]] or [[OS-X setup]] instructions for this may help.)
+(Side note: it is also possible to set up the archive to run on your personal computer as a local copy. However, we don't support this officially on Windows any more because it tends to leads to incompatibilities and therefore headaches. If you want to experiment with setting one up, though, feel free! Our [[Linux setup]] or [[OS-X setup]] instructions for this may help. You can also hop in our [http://transformativeworks.org/volunteer/otw-irc-channel IRC channel #otw-dev on Freenode] to ask questions.)
 
 Onwards to [[Software Overview For Coders]]!
