@@ -1,5 +1,5 @@
 # Navigation
 * Welcome
-* Technology Stack
+* [Technology Stack]
 * * Development Environment
 * Getting Started Guide
