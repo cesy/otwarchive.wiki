@@ -4,7 +4,7 @@ This page will contain information about the technology that backs up the Archiv
 * [Ruby (1.9.2p320)](http://www.ruby-lang.org/)
 * [Rails (3.0.20)](http://rubyonrails.org/)
 * [MySQL](http://www.mysql.com/)
-* [Memecached](http://memcached.org/)
+* [Memcached](http://memcached.org/)
 * [Redis](http://redis.io/)
 * [Resque](https://github.com/defunkt/resque)
 * [Squid](http://www.squid-cache.org/)
