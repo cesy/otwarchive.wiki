@@ -1,5 +1,4 @@
 # Navigation
 * [[Home]]
-* [[Technology Stack]]
-* * [[Development Environment]]
+* [[For Developers]]
 * [[Getting Started Guide]]
