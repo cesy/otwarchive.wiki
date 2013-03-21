@@ -9,7 +9,7 @@ This page will contain information about the technology that backs up the Archiv
 * [Elasticsearch](http://www.elasticsearch.org/)
 
 ## Development Technologies
-* [Git (hosts our code)](http://www.github.com)
+* [Git](http://www.github.com) (hosts our code)
 * [Google Project Hosting (our Bug tracker)](http://code.google.com/p/otwarchive/issues/list?can=2&q=status%3AAccepted+&colspec=ID+Roadmap+Type+Status+Release+Milestone+Owner+Component+Priority+Summary&cells=tiles)
-* Rspec (testing)
-* cucumber (testing)
+* [Rspec](http://rspec.info/) (testing)
+* [cucumber](http://cukes.info/) (testing)
