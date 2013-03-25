@@ -13,6 +13,6 @@ This page will contain information about the technology that backs up the Archiv
 
 ## Development Technologies
 * [Git](http://www.github.com) (hosts our code)
-* [Google Project Hosting](http://code.google.com/p/otwarchive/issues/list?can=2&q=status%3AAccepted+&colspec=ID+Roadmap+Type+Status+Release+Milestone+Owner+Component+Priority+Summary&cells=tiles) (our Bug tracker)
+* [Google Project Hosting](http://code.google.com/p/otwarchive/issues/list?can=2&q=status%3AAccepted) (our Bug tracker)
 * [Rspec](http://rspec.info/) (testing)
 * [cucumber](http://cukes.info/) (testing)
