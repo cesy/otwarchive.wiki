@@ -4,6 +4,4 @@ You are very welcome to submit drive-by patches/pull requests for the AO3 softwa
 
 Our bug tracking database can be found at [http://code.google.com/p/otwarchive/issues/list Google Code otwarchive].
 
-If you'd like to get more involved, we suggest you also fill in the form at [http://transformativeworks.org/volunteer/volunteer-interest-form www.transformativeworks.org/volunteer/volunteer-interest-form] with your username and email address, to join the coders' mailing list. That doesn't commit you to anything, but means you can then get a hosted development environment, and will hear useful news. You'll also get access to our internal wiki, which includes the full version of our [[Getting Started]] tutorial.
-
 Tips for getting the Archive running on your machine can be found at [[Linux setup]] or [[OS-X setup]].
