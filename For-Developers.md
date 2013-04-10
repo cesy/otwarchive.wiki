@@ -1,6 +1,5 @@
-Hello, and thank you for your interest in contributing to the otwarchive project! Please find below information that might be useful for those who wish to write code for the archive. 
+Hello, and thank you for your interest in contributing to the otwarchive project! Please find below information that might be useful for those who wish to write code for the Archive.
 
-***
 ## Developer Tools
 * [[Technology Stack]]
 * [[Development Environment]]
