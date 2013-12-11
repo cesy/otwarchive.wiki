@@ -2,7 +2,7 @@
 
 This document assumes that you are comfortable with the Windows command line and starting/stopping services.
 
-Top level process
+# Top level process
 To install the Archive, you will need to install the following (preferably in this order):
 * Ruby 1.9.3 - http://rubyinstaller.org/
   This is the bit that “runs” the code.
