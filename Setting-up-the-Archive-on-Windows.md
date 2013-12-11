@@ -4,11 +4,11 @@ This document assumes that you are comfortable with the Windows command line and
 
 # Top level process
 To install the Archive, you will need to install the following (preferably in this order):
-* Ruby 1.9.3 - http://rubyinstaller.org/
-  This is the bit that “runs” the code.
-* MySQL - http://dev.mysql.com/downloads/
-  The Archive keeps all its data in a MySQL database, and also needs one for the tests. 
-  Run it as a service on its default port 3306.
+* **Ruby 1.9.3 - http://rubyinstaller.org/**
+This is the bit that “runs” the code.
+* **MySQL - http://dev.mysql.com/downloads/**
+The Archive keeps all its data in a MySQL database, and also needs one for the tests. 
+Run it as a service on its default port 3306.
 * Redis – http://freshclickmedia.co.uk/2013/09/installing-redis-on-windows/
   Redis is an in-memory database which is faster than MySQL. To avoid going back to read data from MySQL every time it is needed, the Archive stuffs data into Redis as it goes along, so that the next request for the same data will be quicker. The Archive will not run without Redis. 
   Run it as a service on the default port 6379.
