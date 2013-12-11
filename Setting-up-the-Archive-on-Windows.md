@@ -35,14 +35,14 @@ Make sure you know exactly where all these applications are and what ports they 
 
 ## Configure the application
 The live Archive runs on Unicorn HTTP web servers. However, Unicorn doesn't work on Windows, so you'll have to substitute Thin instead. To do this, simply add the following lines at the end of the Gemfile in the root of otwarchive:
-`group :mswin do
-  # Windows alternative to unicorn
-  gem "thin"
-end`
+`group :mswin do`
+`  # Windows alternative to unicorn`
+`  gem "thin"`
+`end`
 ## Install the application
 Make sure that the Ruby executable is in the path, then with otwarchive as your current directory, run the following commands:
-`bundle install
-bundle exec seed`
+`bundle install`
+`bundle exec seed`
 When it has finished doing all that, then the following command will start up the Thin web service and run the app:
 `C:\Ruby193\bin\ruby.exe D:/Dropbox/OTW-Projects/otwarchive/script/rails server -b 127.0.0.1 -p 3000 -e development`
 (Or you can let RubyMine magically work it out for you)
