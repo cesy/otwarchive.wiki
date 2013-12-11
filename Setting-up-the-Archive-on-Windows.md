@@ -28,9 +28,13 @@ Make sure you know exactly where all these applications are and what ports they 
 
 # Installing the Archive
 ## Get the code
-[[[Follow the instructions on the wiki at http://wiki.transformativeworks.org/mediawiki/Getting_Started_With_AO3_Coding#Setting_Up]]] to obtain a copy of the code from Github and set up Dropbox. (Dropbox is a simple way of showing other people your work on a Webdev as they won’t be able to see the Archive running on your local machine, but alternatively, you can just push and pull from Github each time you want to synchronise your Windows machine and the Webdev)
+1. Fork the otwcode/otwarchive repo
+2. Clone your forked copy into a folder of your choice on your Windows machine
+
+(If you have already joined the OTW as an official volunteer, you can also follow the "Getting started" instructions on the internal wiki and use Dropbox to synchronise your folder with your Webdev)
+
 ## Configure the application
-The live Archive runs on Unicorn HTTP web servers. However, Unicorn doesn’t work on Windows, so you’ll have to substitute Thin instead. To do this, simply add the following lines at the end of the Gemfile in the root of otwarchive:
+The live Archive runs on Unicorn HTTP web servers. However, Unicorn doesn't work on Windows, so you'll have to substitute Thin instead. To do this, simply add the following lines at the end of the Gemfile in the root of otwarchive:
 `group :mswin do
   # Windows alternative to unicorn
   gem "thin"
