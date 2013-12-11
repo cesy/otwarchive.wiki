@@ -9,19 +9,19 @@ This is the bit that “runs” the code.
 * **MySQL - http://dev.mysql.com/downloads/**
 The Archive keeps all its data in a MySQL database, and also needs one for the tests. 
 Run it as a service on its default port 3306.
-* Redis – http://freshclickmedia.co.uk/2013/09/installing-redis-on-windows/
+* **Redis – http://freshclickmedia.co.uk/2013/09/installing-redis-on-windows/**
   Redis is an in-memory database which is faster than MySQL. To avoid going back to read data from MySQL every time it is needed, the Archive stuffs data into Redis as it goes along, so that the next request for the same data will be quicker. The Archive will not run without Redis. 
   Run it as a service on the default port 6379.
-* Java JDK 1.7 - http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html 
+* **Java JDK 1.7 - http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html** 
   This is required for Elasticsearch, which is a Java application. Make sure JAVA_HOME is set to the JDK root folder in your Environment Variables.
-* Elasticsearch – http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-service-win.html
+* **Elasticsearch – http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/setup-service-win.html**
   This is the search engine that powers most of the lists you see on the Archive (eg: Works or Bookmark listings). 
   Run it as a service on its default port range 9200-9300.
-* ImageMagick - http://www.imagemagick.org/script/binary-releases.php
+* **ImageMagick - http://www.imagemagick.org/script/binary-releases.php**
   This is a dependency  for one of the Gems we use. The tests won’t run without it.
-* Memcache (optional) – http://zurmo.org/wiki/installing-memcache-on-windows
+* **Memcache (optional) – http://zurmo.org/wiki/installing-memcache-on-windows**
   You will need this if you want to work on caching-related features, but it is not required to run the Archive and hasn't yet been tested on Windows.
-* RubyMine (optional) – http://www.jetbrains.com/ruby/  
+* **RubyMine (optional) – http://www.jetbrains.com/ruby/**  
   The Archive has a community license for this fully-featured Ruby IDE. Though this guide gives you the command line instructions that would be used in Linux, most of those commands can be run by configuring tasks in RubyMine’s Run environment, so it is well worth reading their documentation and setting those up if you’re the kind of Windows user who isn’t keen on the command prompt! 
 
 Make sure you know exactly where all these applications are and what ports they use if they are not the ones we’ve listed above.
