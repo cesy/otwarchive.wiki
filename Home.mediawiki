@@ -4,4 +4,4 @@ You are very welcome to submit drive-by patches/pull requests for the AO3 softwa
 
 Our bug tracking database can be found at [http://code.google.com/p/otwarchive/issues/list Google Code otwarchive].
 
-Tips for getting the Archive running on your machine can be found at [[Linux setup]] or [[OS-X setup]].
+Tips for getting the Archive running on your machine can be found at [[Linux setup]], [[OS-X setup]] or [[Windows setup]].
