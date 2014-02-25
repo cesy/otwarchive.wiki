@@ -48,6 +48,8 @@ The live Archive runs on Unicorn HTTP web servers. However, Unicorn doesn't work
         gem "thin"  
     end
 
+Note: If you are using RubyMine, you can use the Run command to start the otwarchive app and it will run the web app using WEBrick.
+
 ## Install the application
 Make sure that the Ruby executable is in the path, then with otwarchive as your current directory, run the following commands:
 
@@ -58,7 +60,7 @@ When it has finished doing all that, then the following command will start up th
 
 `C:\Ruby193\bin\ruby.exe D:/Dropbox/OTW-Projects/otwarchive/script/rails server -b 127.0.0.1 -p 3000 -e development`  
 
-(Or you can let RubyMine magically work it out for you)
+(Or you can let RubyMine's Run menu magically work it out for you)
 
 # Things you might have to fix
 ## Autocomplete
