@@ -1,4 +1,4 @@
-# Setting up the OTW archive software on Windows
+
 
 **Note:** The Archive is designed to run on Linux systems, and therefore uses tools and plugins which are specific to Linux. Any future developments to aid caching, scalability etc, will be done with the sole purpose of improving how it works on its Linux production environment. So although as of the end of 2013, it is possible to get it running on Windows, it isn't recommended.
 
