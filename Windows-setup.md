@@ -4,7 +4,7 @@
 
 This document assumes that you are comfortable with the Windows command line and starting/stopping services.
 
-# Top level process
+## Top level process
 To install the Archive, you will need to install the following (preferably in this order):
 * **Ruby 1.9.3 - http://rubyinstaller.org/**  
 This is the bit that “runs” the code.
@@ -35,14 +35,14 @@ Run it as a service on its default port 3306.
 
 Make sure you know exactly where all these applications are and what ports they use if they are not the ones we’ve listed above.
 
-# Installing the Archive
-## Get the code
+## Installing the Archive
+### Get the code
 1. Fork the otwcode/otwarchive repo
 2. Clone your forked copy into a folder of your choice on your Windows machine
 
 (If you have already joined the OTW as an official volunteer, you can also follow the "Getting started" instructions on the internal wiki and use Dropbox to synchronise your folder with your Webdev)
 
-## Configure the application
+### Configure the application
 The live Archive runs on Unicorn HTTP web servers. However, Unicorn doesn't work on Windows, so you'll have to substitute Thin instead. To do this, simply add the following lines at the end of the Gemfile in the root of otwarchive:
 
     group :mswin do  
@@ -50,7 +50,7 @@ The live Archive runs on Unicorn HTTP web servers. However, Unicorn doesn't work
         gem "thin"  
     end
 
-Note: If you are using RubyMine, you can use the Run command to start the otwarchive app and it will run the web app using WEBrick.
+Note: If you are using RubyMine, you can use the Run command to start the otwarchive app and it will run the web app using WEBrick (though see [this StackOverflow post](http://stackoverflow.com/questions/7082364/what-does-warn-could-not-determine-content-length-of-response-body-mean-and-h/9071474#9071474) for the solution to a common warning that WEBrick adds to the logs)
 
 ## Install the application
 Make sure that the Ruby executable is in the path, then with otwarchive as your current directory, run the following commands:
@@ -64,8 +64,8 @@ When it has finished doing all that, then the following command will start up th
 
 (Or you can let RubyMine's Run menu magically work it out for you)
 
-# Things you might have to fix
-## Autocomplete
+## Things you might have to fix
+### Autocomplete
 Autocomplete relies on data in Redis. This needs to be loaded whenever it changes; on the production server (“Beta”), this task is automated, but on your Windows installation, you will have to load the data yourself. There is a load_autocomplete_data Rake task in /lib/tasks which takes care of this.
 Make sure Redis is running as a service, and run the following task:  
 
