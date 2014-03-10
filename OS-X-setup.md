@@ -23,6 +23,8 @@ Follow the brew startup instructions for redis, elasticsearch & mysql-- just cop
 
 	To have launchd start mysql at login:
     	ln -sfv /usr/local/opt/mysql/*.plist ~/Library/LaunchAgents
+        Then to load mysql now:
+        launchctl load ~/Library/LaunchAgents/homebrew.mxcl.mysql.plist
 
 Then follow the instructions for setting up mysql databases. Mysql is the most annoying of the packages you have to deal with here, but the brew instructions work. Make a note of the user name and password you've used to set up mysql.
 
