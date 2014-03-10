@@ -10,16 +10,21 @@ __2.__ You'll need a more recent ruby than the one Lion comes with. There are tw
 
 	brew install rbenv rbenv-gemset ruby-build
 
-Follow the setup instructions on the rbenv page to get it into your shell environment. Then run rbenv to install a recent ruby. We currently use 1.9.2, so you will probably want to use that to avoid any compatibility issues:
+Follow the setup instructions on the rbenv page to get it into your shell environment. Then run rbenv to install a recent ruby. We currently use 1.9.3, so you will probably want to use that to avoid any compatibility issues:
 
-	rbenv install 1.9.2-p320
+	rbenv install 1.9.3-p484
 	rbenv rehash
 
 __3.__ Install git and some other software prerequisites:
 
 	brew install git imagemagick sphinx redis mysql elasticsearch
 
-Follow the brew startup instructions for redis, elasticsearch & mysql-- just copy and paste to set up the launch control daemon configs. Then follow the instructions for setting up mysql databases. Mysql is the most annoying of the packages you have to deal with here, but the brew instructions work. Make a note of the user name and password you've used to set up mysql.
+Follow the brew startup instructions for redis, elasticsearch & mysql-- just copy and paste to set up the launch control daemon configs. These will look something like this:
+
+	To have launchd start mysql at login:
+    	ln -sfv /usr/local/opt/mysql/*.plist ~/Library/LaunchAgents
+
+Then follow the instructions for setting up mysql databases. Mysql is the most annoying of the packages you have to deal with here, but the brew instructions work. Make a note of the user name and password you've used to set up mysql.
 
 __4.__ You can now simply clone the source if you want:
 
