@@ -6,11 +6,11 @@ __1.__ Install [homebrew](http://mxcl.github.com/homebrew/) or some other packag
 
 	/usr/bin/ruby -e "$(curl -fsSL https://raw.github.com/gist/323731)"
 
-__2.__ You'll need a more recent ruby than the one Lion comes with. There are two competing ways of managing ruby environments on Unixes these days: [rbenv](https://github.com/sstephenson/rbenv) and [rvm](http://beginrescueend.com/). If you're already using one of these, you're done. If not, you'll need to install one and get yourself rubied up. These instructions assume you're using [rbenv](https://github.com/sstephenson/rbenv). To install via brew:
+__2.__ You'll need a more recent Ruby than the one Lion comes with. There are two competing ways of managing Ruby environments on Unixes these days: [rbenv](https://github.com/sstephenson/rbenv) and [rvm](http://beginrescueend.com/). If you're already using one of these, you're done. If not, you'll need to install one and get yourself rubied up. These instructions assume you're using [rbenv](https://github.com/sstephenson/rbenv). To install via brew:
 
 	brew install rbenv rbenv-gemset ruby-build
 
-Follow the setup instructions on the rbenv page to get it into your shell environment. Then run rbenv to install a recent ruby. We currently use 1.9.3, so you will probably want to use that to avoid any compatibility issues:
+Follow the setup instructions on the rbenv page to get it into your shell environment. Then run rbenv to install a recent Ruby. We currently use 1.9.3, so you will probably want to use that to avoid any compatibility issues:
 
 	rbenv install 1.9.3-p484
 	rbenv rehash
@@ -26,7 +26,7 @@ Follow the brew startup instructions for redis, elasticsearch & mysql-- just cop
         Then to load mysql now:
         launchctl load ~/Library/LaunchAgents/homebrew.mxcl.mysql.plist
 
-Then follow the instructions for setting up mysql databases. Mysql is the most annoying of the packages you have to deal with here, but the brew instructions work. Make a note of the user name and password you've used to set up mysql.
+Then follow the instructions for setting up MySQL databases. MySQL is the most annoying of the packages you have to deal with here, but the brew instructions work. Make a note of the user name and password you've used to set up MySQL.
 
 __4.__ You can now simply clone the source if you want:
 
@@ -39,17 +39,17 @@ If you want to participate in the project and send them pull requests the easy w
 
 You add the original repository as a remote so you can track changes made to official repo.
 
-__5.__ cd to the project directory. You're now looking at a typical rails app. It uses bundler to manage dependencies, so you can install those easily:
+__5.__ cd to the project directory. You're now looking at a typical Rails app. It uses bundler to manage dependencies, so you can install those easily:
 
 	gem install bundler
 	rbenv rehash
 	bundle install
 
-__6.__ Configure mysql.
+__6.__ Configure MySQL.
 
 	cp config/database.example config/database.yml
 
-Edit the database.yml file and give it the mysql user/pass combo you'd like it to use. Test that your setup is working by running the rake tasks to build the db tables:
+Edit the database.yml file and give it the MySQL user/pass combo you'd like it to use. Test that your setup is working by running the rake tasks to build the db tables:
 
 	bundle exec rake db:create:all
 	bundle exec rake db:schema:load
@@ -93,12 +93,20 @@ __9.__ Run the app:
 
 	bundle exec rails server
 
-You might now need to fix a yaml engine problem. If rails eventually exits with a yaml/psych parse error, edit `config/boot.rb` and add this line after Bundler.setup:
+You might now need to fix a yaml engine problem. If Rails eventually exits with a yaml/psych parse error, edit `config/boot.rb` and add this line after Bundler.setup:
 
 	YAML::ENGINE.yamler = 'syck'
 
-Newer versions of ruby are using a yaml engine that doesn't allow symbols in yaml files, and the otw localization files are full of symbols. The syck engine is tolerant of symbols. Another way to solve this problem is to use rbenv to install an older ruby. 1.9.0 and 1.9.1 should work, but will have bugs fixed in later versions of ruby.
+Newer versions of Ruby are using a yaml engine that doesn't allow symbols in yaml files, and the otw localization files are full of symbols. The syck engine is tolerant of symbols. Another way to solve this problem is to use rbenv to install an older Ruby. 1.9.0 and 1.9.1 should work, but will have bugs fixed in later versions of Ruby.
 	
 You can now visit [http://localhost:3000/](http://localhost:3000/) in your browser of choice and see an empty local archive.
 
-__10.__ Now that you know you have a working install, you can install [Pow](http://pow.cx/) and use nicer urls like http://otwarchive.dev/ . Recommended for anybody working on more than one rack app project at a time.
+__10.__ To seed your db and load the site styles
+
+	bundle exec rake db:otwseed
+	bundle exec rake work:missing_stat_counters
+	bundle exec rake skins:load_site_skins
+
+You may need to add a persistence_token with a placeholder value to the entries in admin.yml and users.yml.
+
+__11.__ Now that you know you have a working install, you can install [Pow](http://pow.cx/) and use nicer urls like http://otwarchive.dev/ . Recommended for anybody working on more than one rack app project at a time.
