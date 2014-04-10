@@ -110,3 +110,12 @@ __10.__ To seed your db and load the site styles
 You may need to add a persistence_token with a placeholder value to the entries in admin.yml and users.yml.
 
 __11.__ Now that you know you have a working install, you can install [Pow](http://pow.cx/) and use nicer urls like http://otwarchive.dev/ . Recommended for anybody working on more than one rack app project at a time.
+
+
+__12.__ To setup your test db, run
+
+	bundle exec rake db:test:prepare
+
+You'll need to edit redis-cucumber.yml to get redis to work with cucumber tests. Remove the line that says
+
+        dbfilename log/redis-cucumber-dump.rdb   
