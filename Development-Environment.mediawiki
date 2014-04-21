@@ -158,3 +158,92 @@ After connecting with '''vagrant ssh''':
    bundle exec rake autocomplete:load_data
 
 This will take some time to complete. You can continue working on the archive in the meantime.
+
+= Starting and stopping = 
+== Starting the app ==
+
+  start_my_unicorns
+
+You will see:
+
+  starting new unicorn master
+  setting /home/vagrant/app/current to /vagrant/otwarchive
+  copying config database.yml local.yml redis.yml
+    -=t`", /`-.___.
+     (_/, `-._.r="
+       /|/`--,`}
+       \I'  ,//  
+  
+   vagrant@ubuntu:/vagrant/otwarchive$
+
+== Stopping the app==
+
+
+  kill_my_unicorns
+
+
+== Run resque jobs ==
+
+After connecting with '''vagrant ssh''':
+
+  start_my_workers
+
+And 
+
+  kill_my_workers
+
+'''NOTE''': the version of the archive code being run by the Resque jobs will NOT automatically reload new code as you write. So if you change the way any background job works, you will have to kill your workers and start them again before the changes will be reflected in your results.
+
+=Tests=
+
+== Running cucumber tests ==
+
+After connecting with '''vagrant ssh''':
+
+To run cucumber tests, use:
+
+  run_cucumber features
+
+This will run all the tests, which might take a while. You can run individual ( once the system is set up by the above command ) tests in the /features folder using the following syntax:
+
+  export RAILS_ENV=test
+  bundle exec rake db:create:all --trace
+  bundle exec rake db:schema:load --trace
+  bundle exec rake db:migrate --trace
+  bundle exec cucumber -f progress -r features features/<folder, or folder/filename, or folder/filename:line-number>
+
+= Troubleshooting = 
+
+== Elasticsearch problems ==
+
+If your vagrant copy of elasticsearch has problems and the archive can't connect to it, you may need to restart elasticsearch.
+
+After connecting with '''vagrant ssh'''
+
+  sudo /etc/init.d/elasticsearch restart
+
+== Sharing your work with others ==
+
+=== Show your copy of the Archive to others ===
+
+# Make sure your vagrant Archive is started and responding on port 8081 as explained above.
+# Create an account at [http://vagrantcloud.com vagrantcloud.com].
+# On the command line, go to your Archive Vagrant folder, type in '''vagrant login''' and enter the details you set up at step 2.
+# Type '''vagrant share --http 8081''' to enable sharing. It will allocate a URL based on some random name and number to your box. You should be able to access your copy of the Archive over the Internet.
+
+Notes: the share is actually running in the command line/Terminal window where you started it in step 4 - the share will expire if you terminate the command or close the window. Otherwise, it expires after one hour. You can view any running shares on your account page at vagrantcloud.com and terminate them there.
+
+=== Sharing your Vagrant via ssh ===
+
+Please see the instructions at [http://docs.vagrantup.com/v2/share/ssh.html VagrantUp] for instructions. Sharing your box via ssh will allow you to collaborate directly with other coders, or enable Systems to troubleshoot problems on your box.
+
+=== Clear Memcache ===
+
+If you need to dump your Memcache store:
+
+
+  rails c development
+
+This will load your rails console in the development environment. You then need to issue the command to dump the store:
+
+  Rails.cache.clear
