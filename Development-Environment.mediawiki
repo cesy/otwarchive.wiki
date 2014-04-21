@@ -117,15 +117,15 @@ After connecting with '''vagrant ssh''':
 
 You will see:
 
-  starting new unicorn master
-  setting /home/vagrant/app/current to /vagrant/otwarchive
-  copying config database.yml local.yml redis.yml
-    -=t`", /`-.___.
-     (_/, `-._.r="
-       /|/`--,`}
-       \I'  ,//  
-  
-   vagrant@ubuntu:/vagrant/otwarchive$
+   starting new unicorn master
+   setting /home/vagrant/app/current to /vagrant/otwarchive
+   copying config database.yml local.yml redis.yml
+     -=t`", /`-.___.
+      (_/, `-._.r="
+        /|/`--,`}
+        \I'  ,//  
+   
+    vagrant@ubuntu:/vagrant/otwarchive$
 
 === Caching the skins ===
 
