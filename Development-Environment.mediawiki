@@ -6,8 +6,8 @@ Vagrant is a tool that allows us to easily create and install a fully-configured
 
 ==Initial Setup==
 
-Install virtualbox: https://www.virtualbox.org/wiki/Downloads at least version 4.3.8
-Install vagrant: http://www.vagrantup.com/downloads.html at least version 1.5.0
+*  Install virtualbox: https://www.virtualbox.org/wiki/Downloads at least version 4.3.8
+* Install vagrant: http://www.vagrantup.com/downloads.html at least version 1.5.0
 
 == First run == 
 
@@ -237,10 +237,10 @@ This will load your rails console in the development environment. You then need 
 
 == Show your copy of the Archive to others ==
 
-# Make sure your vagrant Archive is started and responding on port 8081 as explained above.
-# Create an account at [http://vagrantcloud.com vagrantcloud.com].
-# On the command line, go to your Archive Vagrant folder, type in '''vagrant login''' and enter the details you set up at step 2.
-# Type '''vagrant share --http 8081''' to enable sharing. It will allocate a URL based on some random name and number to your box. You should be able to access your copy of the Archive over the Internet.
+* Make sure your vagrant Archive is started and responding on port 8081 as explained above.
+* Create an account at [http://vagrantcloud.com vagrantcloud.com].
+* On the command line, go to your Archive Vagrant folder, type in '''vagrant login''' and enter the details you set up at step 2.
+* Type '''vagrant share --http 8081''' to enable sharing. It will allocate a URL based on some random name and number to your box. You should be able to access your copy of the Archive over the Internet.
 
 Notes: the share is actually running in the command line/Terminal window where you started it in step 4 - the share will expire if you terminate the command or close the window. Otherwise, it expires after one hour. You can view any running shares on your account page at vagrantcloud.com and terminate them there.
 
