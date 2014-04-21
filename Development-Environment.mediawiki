@@ -14,7 +14,6 @@ Vagrant is a tool that allows us to easily create and install a fully-configured
 In a command window, make a new directory for the project and in that directory in a command window.
 
    vagrant init aooo/archive_of_our_own
-   
    vagrant up
 
 This step will first download and then boot the virtual machine. 
