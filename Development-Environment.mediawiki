@@ -84,7 +84,7 @@ Next, you need to check out a copy of the Archive from Github. If you don't have
 If you intend to edit the Archive files using tools on your host machine, then perform the following step in the folder where you downloaded the Vagrantfile above. The files will then be mirrored in the /vagrant folder on the Vagrant guest machine (note the leading slash in /vagrant).
 
 
-   git clone git@github.com:YOURUSERNAME/otwarchive.git
+   git clone https://github.com/otwcode/otwarchive.git
    Cloning into 'otwarchive'...
    remote: Reusing existing pack: 78163, done.
    remote: Counting objects: 15, done.
