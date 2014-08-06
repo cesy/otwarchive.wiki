@@ -59,7 +59,7 @@ __7.__ Configure redis.
 
 	cp config/redis.example config/redis.yml
 	
-If you're not already using redis in other projects, move to the next step. If you are, read on.
+If you're not already using redis in other projects, change `dev.ao3.org` to `localhost` and move to the next step. If you are, read on.
 
 Unfortunately the redis initialization forces you to set up redis using a 'hostname:port' string instead of just taking a hash like you might expect. This doesn't let you specify which redis database to use, which if you're already got data in a redis instance is unacceptable. Let's fix that.
 
