@@ -14,11 +14,24 @@
 
 ==Commit Steps==
 
-# Do an update from upstream master and fix any conflicts.
-# Run 'rake cucumber' to make sure all the tests work. If anything fails, contact someone for help.
-# When committing, add a changelog entry with a meaningful explanation and the Google Code issue number.
-# If you have finished fixing a bug or implementing a feature, update the Google Code bug tracking database with the status "SubmittedPullRequest" with the link to the pull request.
-# Do something nice for yourself! :)
+* Make sure master is up-to-date first.
+   git checkout master 
+   git pull upstream master
+
+* Rebase your branch from master. Resolve any conflicts.
+
+   git checkout your_branch_name
+   git rebase master
+
+* Run all tests on your branch before submitting a pull request. 
+   bundle exec cucumber features
+   bundle exec rspec spec
+
+* When committing, add a changelog entry with a meaningful explanation and the Google Code issue number.
+
+* If you have finished fixing a bug or implementing a feature, update the Google Code bug tracking database with the status "SubmittedPullRequest" with the link to the pull request.
+
+* Do something nice for yourself! :)
 
 ==Good Practice==
 
