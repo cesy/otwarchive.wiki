@@ -16,11 +16,6 @@ In the config/ folder create a file called local.yml to customize the applicatio
  APP_URL: 'http://localhost:3000'
  PERFORM_DELIVERIES: true
 
-=== To get search working ===
-You will need sphinx installed on your system.
-
-In the config/ folder you will find a file named sphinx.example. Make a copy of this file and save it in the config folder as sphinx.yml. You should not need to edit the file although you can change the port if you have a conflict.
-
 === Icons ===
 If you want to be able to upload user icons locally, you will need to install [http://www.imagemagick.org/script/binary-releases.php ImageMagick]. You may need to reboot after installing.
 
