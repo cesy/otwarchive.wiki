@@ -4,4 +4,4 @@ You are very welcome to submit drive-by patches/pull requests for the AO3 softwa
 
 Our bug tracking database can be found at [http://code.google.com/p/otwarchive/issues/list Google Code otwarchive].
 
-We recommend using [[Development-Environment] vagrant] to develop code for the Archive.
+We recommend using [[Development-Environment]] to develop code for the Archive.
