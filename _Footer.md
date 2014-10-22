@@ -1,1 +1,1 @@
-If you have any questions regarding code development, please don't hesitate to send an email to otw-coders@transformativeworks.org and we will try to get back to you as soon as possible! You can also chat with us in our [Campfire room](https://fanarchive.campfirenow.com/7e097).
+If you have any questions regarding code development, please don't hesitate to send an email to otw-coders@transformativeworks.org and we will try to get back to you as soon as possible!
