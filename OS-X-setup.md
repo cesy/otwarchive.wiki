@@ -93,6 +93,8 @@ __9.__ Run the app:
 
 	bundle exec rails server
 
+If you're on Yosemite (OS X 10.10), you may need to use bundle exec rails server -d.
+
 You might now need to fix a yaml engine problem. If Rails eventually exits with a yaml/psych parse error, edit `config/boot.rb` and add this line after Bundler.setup:
 
 	YAML::ENGINE.yamler = 'syck'
