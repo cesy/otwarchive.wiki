@@ -1,3 +1,5 @@
+Please keep https://github.com/otwcode/otwarchive/wiki/Development-Environment up todate with this, you can select media wiki mark up and copy and paste
+
 =Developing with Vagrant=
 
 Vagrant is a tool that allows us to easily create and install a fully-configured development environment.
@@ -6,15 +8,15 @@ Vagrant is a tool that allows us to easily create and install a fully-configured
 
 ==Initial Setup==
 
-* Install virtualbox: https://www.virtualbox.org/wiki/Downloads at least version 4.3.8
+*  Install virtualbox: https://www.virtualbox.org/wiki/Downloads at least version 4.3.8
 * Install vagrant: http://www.vagrantup.com/downloads.html at least version 1.5.0
 
 == First run == 
 
 In a command window, make a new directory for the project and in that directory in a command window.
 
-   vagrant init aooo/archive_of_our_own
-   vagrant up
+    vagrant init aooo/archive_of_our_own
+    vagrant up
 
 This step will first download and then boot the virtual machine. 
 
@@ -84,7 +86,7 @@ Next, you need to check out a copy of the Archive from Github. If you don't have
 If you intend to edit the Archive files using tools on your host machine, then perform the following step in the folder where you downloaded the Vagrantfile above. The files will then be mirrored in the /vagrant folder on the Vagrant guest machine (note the leading slash in /vagrant).
 
 
-   git clone https://github.com/otwcode/otwarchive.git
+   git clone git@github.com:YOURUSERNAME/otwarchive.git
    Cloning into 'otwarchive'...
    remote: Reusing existing pack: 78163, done.
    remote: Counting objects: 15, done.
@@ -94,6 +96,11 @@ If you intend to edit the Archive files using tools on your host machine, then p
    Resolving deltas: 100% (56038/56038), done.
 
 If you are going to edit the Archive files directly on the guest virtual machine, you can place them wherever is convenient.
+
+Once you have cloned the repository, add the release version of the archive upstream so you can keep up to date. 
+
+  git remote add upstream git://github.com/otwcode/otwarchive.git
+  git fetch upstream
 
 === bundle install ===
 
@@ -117,15 +124,17 @@ After connecting with '''vagrant ssh''':
 
 You will see:
 
-   starting new unicorn master
-   setting /home/vagrant/app/current to /vagrant/otwarchive
-   copying config database.yml local.yml redis.yml
-     -=t`", /`-.___.
-      (_/, `-._.r="
-        /|/`--,`}
-        \I'  ,//  
-    
-    vagrant@ubuntu:/vagrant/otwarchive$
+<pre>
+starting new unicorn master
+setting /home/vagrant/app/current to /vagrant/otwarchive
+copying config database.yml local.yml redis.yml
+  -=t`", /`-.___.
+    (_/, `-._.r="
+      /|/`--,`}
+      \I'  ,//  
+ 
+vagrant@ubuntu:/vagrant/otwarchive$
+</pre>
 
 === Caching the skins ===
 
@@ -139,7 +148,7 @@ After connecting with '''vagrant ssh''', start a console with:
 
 In the console paste the bolded command: 
 
-   1.9.3-p545 :001 > '''Skin.where(cached: true).each{|skin| skin.cache!}''' 
+   1.9.3-p545 :001 > ''Skin.where("skins.cached = true and not  ( `skins`.`id` = 887 or `skins`.`id` = 890 or id=928 or id=929 ) ").each{|skin| skin.cache!} ''
      Skin Load (526.1ms)  SELECT `skins`.* FROM `skins` WHERE `skins`.`cached` = 1
       (0.1ms)  BEGIN
    ^C
@@ -161,21 +170,20 @@ This will take some time to complete. You can continue working on the archive in
 = Starting and stopping = 
 == Starting the app ==
 
-   start_my_unicorns
+  start_my_unicorns
 
 You will see:
 
-<pre>
-starting new unicorn master
-setting /home/vagrant/app/current to /vagrant/otwarchive
-copying config database.yml local.yml redis.yml
-  -=t`", /`-.___.
-    (_/, `-._.r="
-      /|/`--,`}
-      \I'  ,//  
- 
-vagrant@ubuntu:/vagrant/otwarchive$
-</pre>
+  starting new unicorn master
+  setting /home/vagrant/app/current to /vagrant/otwarchive
+  copying config database.yml local.yml redis.yml
+    -=t`", /`-.___.
+     (_/, `-._.r="
+       /|/`--,`}
+       \I'  ,//  
+  
+   vagrant@ubuntu:/vagrant/otwarchive$
+
 == Stopping the app==
 
 
@@ -239,7 +247,7 @@ This will load your rails console in the development environment. You then need 
 
 * Make sure your vagrant Archive is started and responding on port 8081 as explained above.
 * Create an account at [http://vagrantcloud.com vagrantcloud.com].
-* On the command line, go to your Archive Vagrant folder, type in '''vagrant login''' and enter the details you set up at step 2.
+*  On the command line, go to your Archive Vagrant folder, type in '''vagrant login''' and enter the details you set up at step 2.
 * Type '''vagrant share --http 8081''' to enable sharing. It will allocate a URL based on some random name and number to your box. You should be able to access your copy of the Archive over the Internet.
 
 Notes: the share is actually running in the command line/Terminal window where you started it in step 4 - the share will expire if you terminate the command or close the window. Otherwise, it expires after one hour. You can view any running shares on your account page at vagrantcloud.com and terminate them there.
