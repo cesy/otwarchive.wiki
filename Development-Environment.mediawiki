@@ -140,18 +140,12 @@ vagrant@ubuntu:/vagrant/otwarchive$
 
 In order to have the archive skins available, you have to cache them. 
 
-Note: at the moment, this gets stuck on the Panda Madness skin and hangs -- just use CTRL-C to break out of it, though, and the archive should work.
-
 After connecting with '''vagrant ssh''', start a console with:
 
     bundle exec rails c 
 
-In the console paste the bolded command: 
-
-   1.9.3-p545 :001 > ''Skin.where("skins.cached = true and not  ( `skins`.`id` = 887 or `skins`.`id` = 890 or id=928 or id=929 ) ").each{|skin| skin.cache!} ''
-     Skin Load (526.1ms)  SELECT `skins`.* FROM `skins` WHERE `skins`.`cached` = 1
-      (0.1ms)  BEGIN
-   ^C
+In the console paste the following command: 
+   Skin.where("skins.cached = true and not  ( `skins`.`id` = 887 or `skins`.`id` = 890 or id=928 or id=929 ) ").each{|skin| skin.cache!} 
 
 === Browse the archive ===
 
