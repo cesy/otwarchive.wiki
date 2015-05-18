@@ -1,17 +1,17 @@
-Please keep https://github.com/otwcode/otwarchive/wiki/Development-Environment up todate with this, you can select media wiki mark up and copy and paste
+Please keep [http://wiki.transformativeworks.org/mediawiki/Vagrant_-_AD%26T our internal wiki's Vagrant page] up to date with this. You can select MediaWiki edit mode and copy and paste.
 
-=Developing with Vagrant=
+= Developing with Vagrant =
 
-Vagrant is a tool that allows us to easily create and install a fully-configured development environment.
+[https://www.vagrantup.com Vagrant] is a tool that allows us to easily create and install a fully-configured development environment.
 
-==System Requirements==
+== System Requirements ==
 
-==Initial Setup==
+== Initial Setup ==
 
-*  Install virtualbox: https://www.virtualbox.org/wiki/Downloads at least version 4.3.8
-* Install vagrant: http://www.vagrantup.com/downloads.html at least version 1.5.0
+* Install version 4.3.8 or greater of [https://www.virtualbox.org/wiki/Downloads VirtualBox]
+* Install version 1.5.0 or greater of [http://www.vagrantup.com/downloads.html Vagrant]
 
-== First run == 
+== First Run == 
 
 In a command window, make a new directory for the project and in that directory in a command window.
 
@@ -20,7 +20,7 @@ In a command window, make a new directory for the project and in that directory 
 
 This step will first download and then boot the virtual machine. 
 
-NOTE: the download can take a long time -- make sure to set your computer not to go to sleep or else the download will be interrupted. 
+'''Note:''' The download can take a long time -- make sure to set your computer not to go to sleep or else the download will be interrupted. 
 
 The output will look something like:
 
@@ -73,17 +73,17 @@ This will connect you to the Ubuntu virtual machine as the user "vagrant".
 
 ==== Keeping Up To Date (vagrant provision) ====
 
-You can keep your vagrant install up to date with fixes and improvements by running 
+You can keep your Vagrant install up to date with fixes and improvements by running 
  
    vagrant provision
 
 in the same directory as the Vagrantfile, after running '''vagrant up'''. 
 
-=== Clone the Github repository ===
+=== Clone the GitHub Repository ===
 
-Next, you need to check out a copy of the Archive from Github. If you don't have a Github account, see [http://wiki.transformativeworks.org/mediawiki/Getting_Started_With_AO3_Coding#Get_a_Github_account Get a Github account].
+Next, you need to check out a copy of the Archive from GitHub. If you don't have a GitHub account, see [http://wiki.transformativeworks.org/mediawiki/Getting_Started_With_AO3_Coding#Get_a_Github_account Get a GitHub account].
 
-If you intend to edit the Archive files using tools on your host machine, then perform the following step in the folder where you downloaded the Vagrantfile above. The files will then be mirrored in the /vagrant folder on the Vagrant guest machine (note the leading slash in /vagrant).
+If you intend to edit the Archive files using tools on your host machine, then perform the following step in the folder where you downloaded the Vagrantfile. The files will then be mirrored in the /vagrant folder on the Vagrant guest machine (note the leading slash in /vagrant).
 
 
    git clone git@github.com:YOURUSERNAME/otwarchive.git
@@ -97,7 +97,7 @@ If you intend to edit the Archive files using tools on your host machine, then p
 
 If you are going to edit the Archive files directly on the guest virtual machine, you can place them wherever is convenient.
 
-Once you have cloned the repository, add the release version of the archive upstream so you can keep up to date. 
+Once you have cloned the repository, add the release version of the Archive upstream so you can keep up to date. 
 
   git remote add upstream git://github.com/otwcode/otwarchive.git
   git fetch upstream
@@ -116,7 +116,7 @@ You will see:
    Your bundle is complete!
    Use `bundle show [gemname]` to see where a bundled gem is installed.
 
-=== Start your unicorns ===
+=== Start Your Unicorns ===
 
 After connecting with '''vagrant ssh''':
 
@@ -136,33 +136,37 @@ copying config database.yml local.yml redis.yml
 vagrant@ubuntu:/vagrant/otwarchive$
 </pre>
 
-=== Caching the skins ===
+=== Cache the Skins ===
 
-In order to have the archive skins available, you have to cache them. 
+In order to have the Archive skins available, you have to cache them. 
+
+'''Note:''' At the moment, this gets stuck on the Panda Madness skin and hangs -- just use CTRL-C to break out of it, though, and the Archive should work.
 
 After connecting with '''vagrant ssh''', start a console with:
 
     bundle exec rails c 
 
-In the console paste the following command: 
-   Skin.where("skins.cached = true and not  ( `skins`.`id` = 887 or `skins`.`id` = 890 or id=928 or id=929 ) ").each{|skin| skin.cache!} 
+In the console paste the bolded command: 
 
-=== Browse the archive ===
+   1.9.3-p545 :001 > '''Skin.where("skins.cached = true and not  ( `skins`.`id` = 887 or `skins`.`id` = 890 or id=928 or id=929 ) ").each{|skin| skin.cache!} '''
+     Skin Load (526.1ms)  SELECT `skins`.* FROM `skins` WHERE `skins`.`cached` = 1
+      (0.1ms)  BEGIN
+   ^C
+
+=== Browse the Archive ===
 
 Point your browser to http://127.0.0.1:8081/
 
-=== Loading autocomplete data ===
+=== Load Autocomplete Data ===
 
-To load the autocomplete data into redis, you have to use the rake task:
-
-After connecting with '''vagrant ssh''':
+To load the autocomplete data into redis, you have to use the rake task. After connecting with '''vagrant ssh''':
 
    bundle exec rake autocomplete:load_data
 
-This will take some time to complete. You can continue working on the archive in the meantime.
+This will take some time to complete. You can continue working on the Archive in the meantime.
 
-= Starting and stopping = 
-== Starting the app ==
+= Starting and Stopping the App = 
+== Starting ==
 
   start_my_unicorns
 
@@ -178,13 +182,13 @@ You will see:
   
    vagrant@ubuntu:/vagrant/otwarchive$
 
-== Stopping the app==
+== Stopping ==
 
 
   kill_my_unicorns
 
 
-== Run resque jobs ==
+== Run Resque Jobs ==
 
 After connecting with '''vagrant ssh''':
 
@@ -194,11 +198,11 @@ And
 
   kill_my_workers
 
-'''NOTE''': the version of the archive code being run by the Resque jobs will NOT automatically reload new code as you write. So if you change the way any background job works, you will have to kill your workers and start them again before the changes will be reflected in your results.
+'''Note''': The version of the Archive code being run by the Resque jobs will '''not''' automatically reload new code as you write. So if you change the way any background job works, you will have to kill your workers and start them again before the changes will be reflected in your results.
 
-=Tests=
+= Tests =
 
-== Running cucumber tests ==
+== Run Cucumber Tests ==
 
 After connecting with '''vagrant ssh''':
 
@@ -206,7 +210,7 @@ To run cucumber tests, use:
 
   run_cucumber features
 
-This will run all the tests, which might take a while. You can run individual ( once the system is set up by the above command ) tests in the /features folder using the following syntax:
+This will run all the tests, which might take a while. You can run individual (once the system is set up by the above command) tests in the /features folder using the following syntax:
 
   export RAILS_ENV=test
   bundle exec rake db:create:all --trace
@@ -216,9 +220,9 @@ This will run all the tests, which might take a while. You can run individual ( 
 
 = Troubleshooting = 
 
-== Elasticsearch problems ==
+== Elasticsearch Problems ==
 
-If your vagrant copy of elasticsearch has problems and the archive can't connect to it, you may need to restart elasticsearch.
+If your vagrant copy of elasticsearch has problems and the Archive can't connect to it, you may need to restart elasticsearch.
 
 After connecting with '''vagrant ssh'''
 
@@ -228,24 +232,23 @@ After connecting with '''vagrant ssh'''
 
 If you need to dump your Memcache store:
 
-
   rails c development
 
-This will load your rails console in the development environment. You then need to issue the command to dump the store:
+This will load your Rails console in the development environment. You then need to issue the command to dump the store:
 
   Rails.cache.clear
 
-= Sharing your work with others =
+= Share Your Work with Others =
 
-== Show your copy of the Archive to others ==
+== Show Your Copy of the Archive to Others ==
 
-* Make sure your vagrant Archive is started and responding on port 8081 as explained above.
+* Make sure your Bagrant Archive is started and responding on port 8081 as explained above.
 * Create an account at [http://vagrantcloud.com vagrantcloud.com].
-*  On the command line, go to your Archive Vagrant folder, type in '''vagrant login''' and enter the details you set up at step 2.
+* On the command line, go to your Archive Vagrant folder, type in '''vagrant login''' and enter the details you set up at step 2.
 * Type '''vagrant share --http 8081''' to enable sharing. It will allocate a URL based on some random name and number to your box. You should be able to access your copy of the Archive over the Internet.
 
-Notes: the share is actually running in the command line/Terminal window where you started it in step 4 - the share will expire if you terminate the command or close the window. Otherwise, it expires after one hour. You can view any running shares on your account page at vagrantcloud.com and terminate them there.
+Notes: The share is actually running in the command line/Terminal window where you started it in step 4 -- the share will expire if you terminate the command or close the window. Otherwise, it expires after one hour. You can view any running shares on your account page at vagrantcloud.com and terminate them there.
 
-== Sharing your Vagrant via ssh ==
+== Share Your Vagrant via SSH ==
 
-Please see the instructions at [http://docs.vagrantup.com/v2/share/ssh.html VagrantUp] for instructions. Sharing your box via ssh will allow you to collaborate directly with other coders, or enable Systems to troubleshoot problems on your box.
+Please see the [http://docs.vagrantup.com/v2/share/ssh.html SSH Sharing instructions at VagrantUp]. Sharing your box via ssh will allow you to collaborate directly with other coders, or enable Systems to troubleshoot problems on your box.
