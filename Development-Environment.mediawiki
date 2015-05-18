@@ -71,7 +71,7 @@ Now you have downloaded the Vagrant virtual machine, you can connect to it using
 
 This will connect you to the Ubuntu virtual machine as the user "vagrant".
 
-==== Keeping Up To Date (vagrant provision) ====
+=== Keeping Up To Date (vagrant provision) ===
 
 You can keep your Vagrant install up to date with fixes and improvements by running 
  
@@ -222,15 +222,15 @@ This will run all the tests, which might take a while. You can run individual (o
 
 == Elasticsearch Problems ==
 
-If your vagrant copy of elasticsearch has problems and the Archive can't connect to it, you may need to restart elasticsearch.
+If your Vagrant copy of Elasticsearch has problems and the Archive can't connect to it, you may need to restart Elasticsearch.
 
 After connecting with '''vagrant ssh'''
 
   sudo /etc/init.d/elasticsearch restart
 
-== Clear Memcache ==
+== Clear Memcached ==
 
-If you need to dump your Memcache store:
+If you need to dump your Memcached store:
 
   rails c development
 
@@ -242,7 +242,7 @@ This will load your Rails console in the development environment. You then need 
 
 == Show Your Copy of the Archive to Others ==
 
-* Make sure your Bagrant Archive is started and responding on port 8081 as explained above.
+* Make sure your Vagrant Archive is started and responding on port 8081 as explained above.
 * Create an account at [http://vagrantcloud.com vagrantcloud.com].
 * On the command line, go to your Archive Vagrant folder, type in '''vagrant login''' and enter the details you set up at step 2.
 * Type '''vagrant share --http 8081''' to enable sharing. It will allocate a URL based on some random name and number to your box. You should be able to access your copy of the Archive over the Internet.
