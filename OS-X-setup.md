@@ -17,7 +17,7 @@ Follow the setup instructions on the rbenv page to get it into your shell enviro
 
 __3.__ Install git and some other software prerequisites:
 
-	brew install git imagemagick sphinx redis mysql elasticsearch
+	brew install git imagemagick sphinx redis mysql elasticsearch090
 
 Follow the brew startup instructions for redis, elasticsearch & mysql-- just copy and paste to set up the launch control daemon configs. These will look something like this:
 
