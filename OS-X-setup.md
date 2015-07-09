@@ -1,12 +1,12 @@
 # Setting up the OTW archive software on OS X Lion
 
-These instructions assume you are comfortable with your shell of choice. They also assume that you've installed X Code and therefore have the gnu toolchain. None of this needs to be run as root.
+These instructions assume you are comfortable with your shell of choice. They also assume that you've installed X Code and therefore have the GNU toolchain. None of this needs to be run as root.
 
-__1.__ Install [homebrew](http://mxcl.github.com/homebrew/) or some other package manager. These instructions assume you have installed brew. To get brew:
+__1.__ Install [Homebrew](http://brew.sh) or some other package manager. These instructions assume you have installed brew. To get brew:
 
 	/usr/bin/ruby -e "$(curl -fsSL https://raw.github.com/gist/323731)"
 
-__2.__ You'll need a more recent Ruby than the one Lion comes with. There are two competing ways of managing Ruby environments on Unixes these days: [rbenv](https://github.com/sstephenson/rbenv) and [rvm](http://beginrescueend.com/). If you're already using one of these, you're done. If not, you'll need to install one and get yourself rubied up. These instructions assume you're using [rbenv](https://github.com/sstephenson/rbenv). To install via brew:
+__2.__ You'll need a more recent Ruby than the one Lion comes with. There are two competing ways of managing Ruby environments on Unixes these days: [rbenv](https://github.com/sstephenson/rbenv) and [RVM](http://rvm.io/). If you're already using one of these, you're done. If not, you'll need to install one and get yourself rubied up. These instructions assume you're using rbenv. To install via brew:
 
 	brew install rbenv rbenv-gemset ruby-build
 
@@ -19,7 +19,7 @@ __3.__ Install git and some other software prerequisites:
 
 	brew install git imagemagick sphinx redis mysql elasticsearch090
 
-Follow the brew startup instructions for redis, elasticsearch & mysql-- just copy and paste to set up the launch control daemon configs. These will look something like this:
+Follow the brew startup instructions for redis, Elasticsearch & MySQL -- just copy and paste to set up the launch control daemon configs. These will look something like this:
 
 	To have launchd start mysql at login:
     	ln -sfv /usr/local/opt/mysql/*.plist ~/Library/LaunchAgents
@@ -32,14 +32,14 @@ __4.__ You can now simply clone the source if you want:
 
 	git clone https://github.com/otwcode/otwarchive.git
 
-If you want to participate in the project and send them pull requests the easy way, you should probably instead make yourself an account on [github](https://github.com/) if you don't already have one. [Fork the repo](https://github.com/otwcode/otwarchive/fork)! Get a copy of your repo locally using either the [excellent GitHub for Mac client](http://mac.github.com/) or the command line:
+If you want to participate in the project and send pull requests the easy way, you should probably instead make yourself an account on [GitHub](https://github.com/) if you don't already have one. [Fork the repo](https://github.com/otwcode/otwarchive/fork)! Get a copy of your repo locally using either the [excellent GitHub for Mac client](http://mac.github.com/) or the command line:
 
 	git clone git@github.com:YOURGITHUB/otwarchive.git
 	git remote add upstream git://github.com/otwcode/otwarchive.git
 
 You add the original repository as a remote so you can track changes made to official repo.
 
-__5.__ cd to the project directory. You're now looking at a typical Rails app. It uses bundler to manage dependencies, so you can install those easily:
+__5.__ `cd` to the project directory. You're now looking at a typical Rails app. It uses bundler to manage dependencies, so you can install those easily:
 
 	gem install bundler
 	rbenv rehash
@@ -49,7 +49,7 @@ __6.__ Configure MySQL.
 
 	cp config/database.example config/database.yml
 
-Edit the database.yml file and give it the MySQL user/pass combo you'd like it to use. Test that your setup is working by running the rake tasks to build the db tables:
+Edit the `database.yml` file and give it the MySQL user/pass combo you'd like it to use. Test that your setup is working by running the rake tasks to build the db tables:
 
 	bundle exec rake db:create:all
 	bundle exec rake db:schema:load
@@ -61,7 +61,7 @@ __7.__ Configure redis.
 	
 If you're not already using redis in other projects, change `dev.ao3.org` to `localhost` and move to the next step. If you are, read on.
 
-Unfortunately the redis initialization forces you to set up redis using a 'hostname:port' string instead of just taking a hash like you might expect. This doesn't let you specify which redis database to use, which if you're already got data in a redis instance is unacceptable. Let's fix that.
+Unfortunately, the redis initialization forces you to set up redis using a 'hostname:port' string instead of just taking a hash like you might expect. This doesn't let you specify which redis database to use, which if you're already got data in a redis instance is unacceptable. Let's fix that.
 
 Edit `config/initializers/gem-plugin_config/redis.rb`. Replace these two lines:
 
@@ -93,31 +93,31 @@ __9.__ Run the app:
 
 	bundle exec rails server
 
-If you're on Yosemite (OS X 10.10), you may need to use bundle exec rails server -d.
+If you're on Yosemite (OS X 10.10), you may need to use `bundle exec rails server -d`
 
-You might now need to fix a yaml engine problem. If Rails eventually exits with a yaml/psych parse error, edit `config/boot.rb` and add this line after Bundler.setup:
+You might now need to fix a YAML engine problem. If Rails eventually exits with a yaml/psych parse error, edit `config/boot.rb` and add this line after Bundler.setup:
 
 	YAML::ENGINE.yamler = 'syck'
 
-Newer versions of Ruby are using a yaml engine that doesn't allow symbols in yaml files, and the otw localization files are full of symbols. The syck engine is tolerant of symbols. Another way to solve this problem is to use rbenv to install an older Ruby. 1.9.0 and 1.9.1 should work, but will have bugs fixed in later versions of Ruby.
+Newer versions of Ruby are using a YAML engine that doesn't allow symbols in YAML files, and the OTW localization files are full of symbols. The syck engine is tolerant of symbols. Another way to solve this problem is to use rbenv to install an older Ruby. 1.9.0 and 1.9.1 should work, but will have bugs fixed in later versions of Ruby.
 	
 You can now visit [http://localhost:3000/](http://localhost:3000/) in your browser of choice and see an empty local archive.
 
-__10.__ To seed your db and load the site styles
+__10.__ To seed your database and load the site styles, run
 
 	bundle exec rake db:otwseed
 	bundle exec rake work:missing_stat_counters
 	bundle exec rake skins:load_site_skins
 
-You may need to add a persistence_token with a placeholder value to the entries in admin.yml and users.yml.
+You may need to add a persistence_token with a placeholder value to the entries in `admin.yml` and `users.yml`.
 
-__11.__ Now that you know you have a working install, you can install [Pow](http://pow.cx/) and use nicer urls like http://otwarchive.dev/ . Recommended for anybody working on more than one rack app project at a time.
+__11.__ Now that you know you have a working install, you can install [Pow](http://pow.cx/) and use nicer URLs like http://otwarchive.dev/. Recommended for anybody working on more than one rack app project at a time.
 
 
-__12.__ To setup your test db, run
+__12.__ To set up your test database, run
 
 	bundle exec rake db:test:prepare
 
-You'll need to edit redis-cucumber.yml to get redis to work with cucumber tests. Remove the line that says
+You'll need to edit `redis-cucumber.yml` to get redis to work with cucumber tests. Remove the line that says
 
         dbfilename log/redis-cucumber-dump.rdb   
