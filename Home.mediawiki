@@ -10,4 +10,4 @@ We recommend using our [[Development-Environment|Vagrant development environment
 * [[Linux Setup|Set up the Archive on Linux]]
 * [[Setting up the OTW archive software on Windows|Set up the Archive on Windows]]
 
-We also offer web-based development environments to official OTW volunteers.
+We also offer web-based development environments to official OTW volunteers. Open positions will be listed on the [http://transformativeworks.org/how-you-can-help/volunteer Volunteer page at the Organization for Transformative Works' website].
