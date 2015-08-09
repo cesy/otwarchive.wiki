@@ -1,4 +1,4 @@
- = Set up the software =
+= Set up the software =
 
 First, you'll need to set up a copy of the otwarchive software. The easiest way to do this is with our [[Development-Environment|Vagrant development environment]], but experienced developers can also install and run the software locally:
 
