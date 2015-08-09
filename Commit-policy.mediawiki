@@ -10,7 +10,7 @@
 * One thing at a time. Don't commit unrelated changes together, or a change and a fix at the same time.
 * Make sure that you are committing only the files you need.
 * Make sure your code matches the [[Coding Standards]].
-* Send in your code as a pull request on Github.
+* Send in your code as a pull request on GitHub.
 
 ==Commit Steps==
 
@@ -18,16 +18,17 @@
    git checkout master 
    git pull upstream master
 
-* Rebase your branch from master. Resolve any conflicts.
-
+* Merge your branch with master. Resolve any conflicts.
    git checkout your_branch_name
-   git rebase master
+   git merge master
 
 * Run all tests on your branch before submitting a pull request. 
    bundle exec cucumber features
    bundle exec rspec spec
 
 * When committing, add a changelog entry with a meaningful explanation and the Google Code issue number.
+
+* When submitting the pull request, include the issue number in the subject line and a link to the Google Code issue.
 
 * If you have finished fixing a bug or implementing a feature, update the Google Code bug tracking database with the status "SubmittedPullRequest" with the link to the pull request.
 
@@ -43,4 +44,4 @@ and commit the resultant db/schema.rb file
 
 ==Merging==
 
-Right now, Naomi, Sidra and Elz are doing code review and then merging everybody else's stuff. Any coders with merge permissions are welcome to review/merge senior coders' pull requests. Drive-by code review and discussion of anybody else's code is always welcome - we can all learn more - but please remember to keep it constructive.
+Our code reviewers with merge permissions are ariana-paris, elzj, enigel, sarken, scottsds, shalott, and zz9pzza. Drive-by code review and discussion of anybody else's code is always welcome - we can all learn more - but please remember to keep it constructive.
