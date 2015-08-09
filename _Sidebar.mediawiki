@@ -1,8 +1,8 @@
 = Navigation =
 * [[Home]]
-* [[Getting Started]]
-** [[Coding Standards]]
-** [[Commit Policy]]
+* [[Getting Started Guide]]
+* [[Coding Standards]]
+* [[Commit Policy]]
 * Set Up Instructions
 ** [[Linux Setup|Linux]]
 ** [[OS X setup|OS X]]
