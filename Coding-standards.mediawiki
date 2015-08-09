@@ -1,6 +1,6 @@
-Important: everyone should adhere to the same standards, and any new code should meet the standards before being checked in. Even if one element or another is mildly annoying to some coders, overall the benefit of having the same standard across the project outweighs that. 
+Everyone should adhere to the same standards, and any new code should meet the standards before being merged. Even if one element or another is mildly annoying to some coders, overall the benefit of having the same standard across the project outweighs that. 
 
-A lot of these standards are enforced by Rails and its automatic generation, which is helpful. :) 
+A lot of these standards are enforced by Rails and its automatic generation, which is helpful. [http://houndci.com Hound] runs on all pull requests and leaves comments about style violations in `.rb` files; view files will be checked manually by one of our developers. 
 
 ==General Code Formatting==
 
@@ -10,11 +10,11 @@ We follow whatever is the most popular convention listed in the [http://www.ruby
 <li>2 space indents</li>
 <li>Generally minimizing parentheses and brackets</li>
 <li>CONSTANTS_USE_UPPER_CASE</li>
-<li>ClassesUsePascalCase</li>
-<ul><li>Note: acronyms should be kept capitalized: MyXMLClass not MyXmlClass</li></ul>
+<li>ClassesUsePascalCase
+<ul><li>Note: acronyms should be kept capitalized: MyXMLClass not MyXmlClass</li></ul></li>
 <li>methods, local_variables, @instance_variables, and @@class_variables all use_lower_case_and_underscores.</li>
-<li>Use curly braces for one-line blocks, use do...end for multi-line blocks.</li>
-<li>If you have any "complicated" arguments to a function, put the parameter list inside parentheses. Stick the open paren of the parameter list up tight against the name of the method. IE, <tt>Math.sqrt(2+2)</tt> and not <tt>Math.sqrt (2+2)</tt>.</li>
+<li>Use curly braces for one-line blocks, use <code>do...end</code> for multi-line blocks.</li>
+<li>If you have any "complicated" arguments to a function, put the parameter list inside parentheses. Stick the opening parenthesis of the parameter list up tight against the name of the method, i.e., <code>Math.sqrt(2+2)</code> and not <code>Math.sqrt (2+2)</code>.</li>
 </ul>
 
 ==OTW-Specific Standards==
