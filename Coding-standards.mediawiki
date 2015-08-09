@@ -1,8 +1,8 @@
 Everyone should adhere to the same standards, and any new code should meet the standards before being merged. Even if one element or another is mildly annoying to some coders, overall the benefit of having the same standard across the project outweighs that. 
 
-A lot of these standards are enforced by Rails and its automatic generation, which is helpful. [http://houndci.com Hound] runs on all pull requests and leaves comments about style violations in `.rb` files; view files will be checked manually by one of our developers. 
+A lot of these standards are enforced by Rails and its automatic generation, which is helpful. [http://houndci.com Hound] runs on all pull requests and leaves comments about style violations in .rb files; view files will be checked manually by one of our developers. 
 
-==General code formatting==
+== General code formatting ==
 
 We follow whatever is the most popular convention listed in the [http://github.com/styleguide/ruby Ruby Styleguide].
 
@@ -10,12 +10,12 @@ We follow whatever is the most popular convention listed in the [http://github.c
 * Generally minimize parentheses and brackets
 * CONSTANTS_USE_UPPER_CASE
 * ClassesUsePascalCase
-** Note: Acronyms should be kept capitalized: MyXMLClass not MyXmlClass
+** Note: Acronyms should be kept capitalized: <kbd>MyXMLClass</kbd> not <kbd>MyXmlClass</kbd>
 * methods, local_variables, @instance_variables, and @@class_variables all use_lower_case_and_underscores
-Use curly braces for one-line blocks, use <code>do...end</code> for multi-line blocks.
+* Use curly braces for one-line blocks, use <code>do...end</code> for multi-line blocks.
 * If you have any "complicated" arguments to a function, put the parameter list inside parentheses. Stick the opening parenthesis of the parameter list up tight against the name of the method, i.e., <code>Math.sqrt(2+2)</code> and not <code>Math.sqrt (2+2)</code>.
 
-==OTW-Specific Standards==
+== OTW-Specific standards ==
 === Translations ===
 
 Any string in a view should have the translation function tacked on. That is, instead of:
@@ -25,25 +25,24 @@ Any string in a view should have the translation function tacked on. That is, in
 </pre>
 
 You should instead have:
-
 <pre>
 <h1><%= ts("Title Of This Page") %></h1>
 <p><%= ts("Here is your name, %{name}.", name: user.username) %></p>
 </pre>
 
-The `%{}` operators will cause these strings to magically get added to the translation interface, and then as soon as a translation is added, the translation will automatically appear when the user has the appropriate locale set!
+The <code>%{}</code> operators will cause these strings to magically get added to the translation interface, and then as soon as a translation is added, the translation will automatically appear when the user has the appropriate locale set!
 
 === Testing ===
 
-Every piece of functionality should have matching tests in cucumber if at all possible.
+Every piece of functionality should have matching tests in [http://cucumber.io Cucumber] if at all possible.
 
 Before you fix a bug, create a test to catch that bug, then fix it and check the test now passes.
 
-Run `rake cucumber` frequently: the sooner you discover you broke something, the easier it is to fix it.
+Run <kbd>rake cucumber</kbd> frequently: the sooner you discover you broke something, the easier it is to fix it.
 
 === Commenting ===
 
-Every method should have at least one short comment directly above the function definition. This comment should be edited if the function is changed to reflect that change. EG:
+Every method should have at least one short comment directly above the function definition. This comment should be edited if the function is changed to reflect that change. For example,
 <pre>
 # This cool comment will automatically turn into 
 # HTML documentation (when rake app:doc is run).
@@ -52,7 +51,7 @@ def awesome_method
 end
 </pre>
 
-==Database standards==
+== Database standards ==
 
 * All database access should go through Rails and the ActiveRecord models it uses, unless raw SQL is absolutely required.
 * A Rails ActiveRecord model corresponds to a table in the database. Every model name should be a singular noun (eg "User" or "Work"), and the corresponding table in the database should be a plural noun (eg "users" or "works"). Use the automatic Rails generators and they will handle this for you! 
