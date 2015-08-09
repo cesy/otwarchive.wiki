@@ -2,6 +2,6 @@ Welcome to the otwarchive wiki!
 
 You are very welcome to submit drive-by patches/pull requests for the AO3 software. You can find our [[Commit Policy]] and [[Coding Standards]] on this wiki.
 
-Our bug tracking database can be found at [http://code.google.com/p/otwarchive/issues/list Google Code otwarchive].
+Our bug tracking database can be found at [http://code.google.com/p/otwarchive/issues/list Google Code].
 
-We recommend using Vagrant ([[Development-Environment]]) to develop code for the Archive.
+We recommend using our [[Vagrant Development Environment|Development-Environment]] to develop code for the Archive, but you can also [[set up the Archive on OS X using Homebrew|OS X setup]] or [[set it up on Linux|Linux Setup]]. While the otwarchive software is intended to run on Linux, it's also possible to [[set it up on Windows|https://github.com/otwcode/otwarchive/wiki/Setting-up-the-OTW-archive-software-on-Windows|Setting up the OTW archive software on Windows]]. We also offer web-based development environments to official OTW volunteers.
