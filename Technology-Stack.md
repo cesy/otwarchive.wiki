@@ -1,7 +1,7 @@
 This page will contain information about the technology that backs up the Archive of Our Own
 
 ## Foundation Technologies
-* [Ruby](http://www.ruby-lang.org/) (1.9.3p194)
+* [Ruby](http://www.ruby-lang.org/) (2.0.0p643)
 * [Rails](http://rubyonrails.org/) (3.2.13)
 * [MySQL](http://www.mysql.com/)
 * [Memcached](http://memcached.org/)
