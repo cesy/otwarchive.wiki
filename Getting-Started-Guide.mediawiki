@@ -1,6 +1,4 @@
-Once the Dev environments have finished being created, we'll write up some information about getting a copy of the code, branching, submitting a pull request, etc. 
-
-= Set Up the Software =
+ = Set up the software =
 
 First, you'll need to set up a copy of the otwarchive software. The easiest way to do this is with our [[Development-Environment|Vagrant development environment]], but experienced developers can also install and run the software locally:
 
@@ -8,7 +6,7 @@ First, you'll need to set up a copy of the otwarchive software. The easiest way 
 * [[Linux Setup|Set up the Archive on Linux]]
 * [[Setting up the OTW archive software on Windows|Set up the Archive on Windows]] (not recommended)
 
-= Download and Configure a Text Editor =
+= Download and configure a text editor =
 
 You will need a good text editor on your computer to edit the code. There are many freeware and cheap options:
 
