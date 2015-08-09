@@ -2,20 +2,18 @@ Everyone should adhere to the same standards, and any new code should meet the s
 
 A lot of these standards are enforced by Rails and its automatic generation, which is helpful. [http://houndci.com Hound] runs on all pull requests and leaves comments about style violations in `.rb` files; view files will be checked manually by one of our developers. 
 
-==General Code Formatting==
+==General code formatting==
 
-We follow whatever is the most popular convention listed in the [http://www.rubygarden.org/Ruby/page/show/RubyStyleGuide Ruby Style Guide].
+We follow whatever is the most popular convention listed in the [http://github.com/styleguide/ruby Ruby Styleguide].
 
-<ul>
-<li>2 space indents</li>
-<li>Generally minimizing parentheses and brackets</li>
-<li>CONSTANTS_USE_UPPER_CASE</li>
-<li>ClassesUsePascalCase
-<ul><li>Note: acronyms should be kept capitalized: MyXMLClass not MyXmlClass</li></ul></li>
-<li>methods, local_variables, @instance_variables, and @@class_variables all use_lower_case_and_underscores.</li>
-<li>Use curly braces for one-line blocks, use <code>do...end</code> for multi-line blocks.</li>
-<li>If you have any "complicated" arguments to a function, put the parameter list inside parentheses. Stick the opening parenthesis of the parameter list up tight against the name of the method, i.e., <code>Math.sqrt(2+2)</code> and not <code>Math.sqrt (2+2)</code>.</li>
-</ul>
+* 2 space indents
+* Generally minimize parentheses and brackets
+* CONSTANTS_USE_UPPER_CASE
+* ClassesUsePascalCase
+** Note: Acronyms should be kept capitalized: MyXMLClass not MyXmlClass
+* methods, local_variables, @instance_variables, and @@class_variables all use_lower_case_and_underscores
+Use curly braces for one-line blocks, use <code>do...end</code> for multi-line blocks.
+* If you have any "complicated" arguments to a function, put the parameter list inside parentheses. Stick the opening parenthesis of the parameter list up tight against the name of the method, i.e., <code>Math.sqrt(2+2)</code> and not <code>Math.sqrt (2+2)</code>.
 
 ==OTW-Specific Standards==
 === Translations ===
@@ -33,9 +31,10 @@ You should instead have:
 <p><%= ts("Here is your name, %{name}.", name: user.username) %></p>
 </pre>
 
-The "%{}" operators will cause these strings to magically get added to the translation interface, and then as soon as a translation is added, the translation will automatically appear when the user has the appropriate locale set!
+The `%{}` operators will cause these strings to magically get added to the translation interface, and then as soon as a translation is added, the translation will automatically appear when the user has the appropriate locale set!
 
 === Testing ===
+
 Every piece of functionality should have matching tests in cucumber if at all possible.
 
 Before you fix a bug, create a test to catch that bug, then fix it and check the test now passes.
@@ -43,6 +42,7 @@ Before you fix a bug, create a test to catch that bug, then fix it and check the
 Run `rake cucumber` frequently: the sooner you discover you broke something, the easier it is to fix it.
 
 === Commenting ===
+
 Every method should have at least one short comment directly above the function definition. This comment should be edited if the function is changed to reflect that change. EG:
 <pre>
 # This cool comment will automatically turn into 
@@ -52,7 +52,8 @@ def awesome_method
 end
 </pre>
 
-==Database Standards==
+==Database standards==
+
 * All database access should go through Rails and the ActiveRecord models it uses, unless raw SQL is absolutely required.
 * A Rails ActiveRecord model corresponds to a table in the database. Every model name should be a singular noun (eg "User" or "Work"), and the corresponding table in the database should be a plural noun (eg "users" or "works"). Use the automatic Rails generators and they will handle this for you! 
 * We will generally use the term "model" here since you'll be working primarily in Rails. You only need to think about tables if you actually have to manually do work on the database through MySQL. 
