@@ -1,4 +1,4 @@
-# Navigation
+= Navigation =
 * [[Home]]
 * [[Getting Started Guide]]
 * Set Up Instructions
