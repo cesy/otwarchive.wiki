@@ -38,4 +38,4 @@ There are also a variety of resources that can help you familiarize (or re-famil
 
 = Submitting code =
 
-If you're ready to write and submit some code, don't forget to adhere to our [coding standards] and review our [commit policy].
+If you're ready to write and submit some code, don't forget to adhere to our [[coding standards]] and review our [[commit policy]].
