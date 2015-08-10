@@ -50,4 +50,23 @@ Other tests fail intermittently, particularly when run on Travis:
 
 = Pending Tests =
 
-Mark failing tests pending (using <code>xit</code> in RSpec) if you need to merge something urgently, a test is written but isn't working for known reasons, and you don't want to break the build. 
+Mark failing tests pending if you need to merge something urgently, a test is written but isn't working for known reasons, and you don't want to break the build. 
+
+In RSpec, do this using <code>xit</code>:
+<pre>
+xit "should only get works under that tag" do
+  get :index, tag_id: @fandom.name
+  expect(assigns(:works).items).to include(@work)
+  expect(assigns(:works).items).not_to include(@work2)
+end 
+</pre>
+
+In Cucumber, use the <code>When /^"([^\"]*)" is fixed$/</code> step and comment out any failing steps:
+<pre>
+Scenario: Post Without Preview
+  Given I am logged in as "whoever" with password "whatever"
+    And I add the work "public" to series "be_public"
+    And I follow "be_public"
+    And "Issue 2169" is fixed
+  # Then I should not see the "title" text "Restricted" within "h2"
+</pre>
