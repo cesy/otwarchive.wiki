@@ -1,7 +1,3 @@
-# Setting up the OTW archive software on Linux
-
-*(Please note: We do not expect all volunteer coders to get through this on their own. We offer a much simpler setup and beginner friendly tutorials for our coders - just [contact us](http://transformativeworks.org/contact/volunteers%20and%20recruiting) for help.)*
-
 This guide is intended for people who who want to set up the archive software for development purposes and who are experienced with Linux; i.e. know how to use the package manager and the command line. It was tested on Debian Squeeze; package names might differ sligthly for other Linux distributions.
 
 
