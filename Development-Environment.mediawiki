@@ -1,7 +1,3 @@
-Please keep [http://wiki.transformativeworks.org/mediawiki/Vagrant_-_AD%26T our internal wiki's Vagrant page] up to date with this. You can select MediaWiki edit mode and copy and paste.
-
-= Developing with Vagrant =
-
 [https://www.vagrantup.com Vagrant] is a tool that allows us to easily create and install a fully-configured development environment.
 
 == System Requirements ==
