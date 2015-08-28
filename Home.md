@@ -1,8 +1,6 @@
 Hello, and thank you for your interest in contributing to the otwarchive project!
 
-You are very welcome to submit drive-by patches/pull requests for the AO3 software. You can find our [[Commit Policy]] and [[Coding Standards]] on this wiki.
-
-For a list of issues that we are currently aware of, you can check out our [http://code.google.com/p/otwarchive/issues/list?can=2&q=status:Accepted&sort=-id| Google Code Issue Tracker].
+You are very welcome to submit drive-by patches/pull requests for the AO3 software. You can find our [[Commit Policy]] and [[Coding Standards]] on this wiki. Please note that we have a backlog of approved issues and verified bugs in our [AO3 project on Jira](http://otwarchive.atlassian.net) and fixes for these will be given priority over pull requests for features which are not on our roadmap.
 
 We recommend using our [[Development-Environment|Vagrant development environment]] to work on the Archive, but we also provide instructions for installing the otwarchive software on the OS of your choice:
 
