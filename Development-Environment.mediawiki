@@ -76,7 +76,6 @@ Connect to the virtual machine with
 
 Edit the file bin/reset_rvm2 and paste in the following script
 
-    root@ao3-front03:/home/ao3nginx# cat /home/ao3app/bin/reset_rvm_ruby2 
     #!/bin/bash
     if [ "$1" != "force" ] 
      then
