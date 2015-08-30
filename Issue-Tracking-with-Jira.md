@@ -1,18 +1,18 @@
-Issues affecting the development of the Archive of Our Own software are tracked in [Jira](http://otwarchive.atlassian.net)
+Issues affecting the development of the Archive of Our Own software are tracked in [JIRA](http://otwarchive.atlassian.net)
 
-## Jira concepts
+## JIRA concepts
 | Term | Description |
 |------|-------------|
 | Issue | A single issue affecting AO3: bug, new feature, task, improvement... |
 | Status | Where that issue currently sits in the workflow |
-| Workflow | The semi-automated process of getting an issue from its creation when it is first created in Jira to its closure when the code that addresses the issue is deployed to the [live Archive](http://ao3.org) |
+| Workflow | The semi-automated process of getting an issue from its creation when it is first created in JIRA to its closure when the code that addresses the issue is deployed to the [live Archive](http://ao3.org) |
 
 ## Workflow overview
 TO DO ----> IN PROGRESS --(Pull request)--> IN REVIEW --(Merged)--> MERGED --(Deployed to Test)--> QA --(Ready for release)--> READY FOR RELEASE --(Deployed)--> DEPLOYED
 
 | Status | Meaning | Triggered by | Who puts an issue into this state |
 |------|-------------|------------|-----------------------|
-| *To Do* | An issue which has been approved for work (see [Creating issues](#creating-issues) below) but is waiting for someone to work on it | The creation of a new issue in Jira | AD&T |
+| *To Do* | An issue which has been approved for work (see [Creating issues](#creating-issues) below) but is waiting for someone to work on it | The creation of a new issue in JIRA | AD&T |
 | *In Progress* | The issue has been picked up by a developer and is being worked on | If smart commits are enabled: The creation of a new branch for the issue or commits being made with its issue number | Developer |
 | *In Review* | A pull request has been submitted for this issue and it is waiting for review by a member of the AD&T committee | If smart commits are enabled: The creation of a pull request mentioning this issue | Developer/automatic |
 | *Merged* | The pull request has been reviewed and merged into the Archive code base and is waiting to be deployed to our Staging environment for testing | If smart commits are enabled: The merging of the pull request mentioning this issue | AD&T/automatic |
@@ -46,7 +46,7 @@ When merging a pull request, amend the default commit message to the following f
 AO3-98999 #merged
 ```
 
-This will add a link to the merge commit in the Jira issue and also set its status to Merged.
+This will add a link to the merge commit in the JIRA issue and also set its status to Merged.
 
 ## AD&T Instructions
 Enabling the connection to Github
