@@ -197,6 +197,16 @@ In the console paste the command:
 
 Point your browser to http://127.0.0.1:8081/
 
+If you get a "connection denied" message, you may need to configure VirtualBox to forward your port. (This has been an issue under OS X Yosemite in at least one case.) 
+
+* Open VirtualBox on your computer
+* Right-click on the AO3 box in the list of boxes and choose '''Settings'''
+* Click on '''Network'''
+* Click on the '''Port Forwarding''' button
+* Forward host port 8081 to guest port 8081 and OK
+
+If you continue to have issues, make sure that your version of VirtualBox matches the version of the Guest Additions installed in the vagrant box (you should be notified when you run vagrant up if it doesn't). If not, download an older version of VirtualBox from their site. 
+
 === Load Autocomplete Data ===
 
 To load the autocomplete data into redis, you have to use the rake task. After connecting with '''vagrant ssh''':
