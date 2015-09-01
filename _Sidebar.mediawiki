@@ -6,5 +6,5 @@
 * Set Up Instructions
 ** [[Linux Setup|Linux]]
 ** [[OS X setup|OS X]]
-** [[Development Environment|Vagrant]]
+** [[Development Environment|Vagrant (All platforms)]]
 ** [[Setting up the OTW archive software on Windows|Windows]]
