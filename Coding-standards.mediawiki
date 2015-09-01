@@ -13,7 +13,7 @@ We follow whatever is the most popular convention listed in the [http://github.c
 ** Note: Acronyms should be kept capitalized: <code>MyXMLClass</code> not <code>MyXmlClass</code>
 * methods, local_variables, @instance_variables, and @@class_variables all use_lower_case_and_underscores
 * Use curly braces for one-line blocks, use <code>do...end</code> for multi-line blocks.
-* If you have any "complicated" arguments to a function, put the parameter list inside parentheses. Stick the opening parenthesis of the parameter list up tight against the name of the method, i.e., <code>Math.sqrt(2+2)</code> and not <code>Math.sqrt (2+2)</code>.
+* If you have any "complicated" arguments to a function, put the parameter list inside parentheses. Stick the opening parenthesis of the parameter list up tight against the name of the method, i.e., <code>Math.sqrt(2 + 2)</code> and not <code>Math.sqrt (2 + 2)</code>.
 
 == OTW-Specific standards ==
 === Translations ===
@@ -34,7 +34,7 @@ The <code>%{}</code> operators will cause these strings to magically get added t
 
 === Testing ===
 
-Every piece of functionality should have matching tests in [http://cucumber.io Cucumber] if at all possible.
+Every piece of functionality should have matching tests in [http://cucumber.io Cucumber] or [http://rspec.info RSpec].
 
 Before you fix a bug, create a test to catch that bug, then fix it and check the test now passes.
 
