@@ -24,11 +24,13 @@ See below for "smart commits" that can trigger automatic workflow changes.
 
 For issues which do not involve development or don't require a release to the live Archive, or which are not valid to begin with, there are two extra statuses:
 
+| Status | Meaning |
+|--------|---------|
 | *Done* | The task in the issue is complete but doesn't require reviewing, QA and/or a code deploy to the Archive |
 | *Closed* | An issue which does not need to be worked on and/or completed (for example, because it is invalid or a duplicate of another issue |
 
 ## Creating issues
-Only official AO3 volunteers can do this.
+Only official AO3 volunteers can do this. If you would like to work on an issue which is not already logged in JIRA, please open an issue here on Github first, explaining the problem you want to solve and how you intend to go about it. If it sounds like something we want to integrate to the Archive, we will create an issue and you can start work.
 
 ## "Smart" commits
 ### Commit messages
