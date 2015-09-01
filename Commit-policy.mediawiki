@@ -7,6 +7,7 @@
 
 ==Commit Rules==
 
+* Start every commit message with the id of [https://otwarchive.atlassian.net/projects/AO3/issues the Jira issue]  you are working on, e.g.: `AO3-99999 Fix typo in work.rb`.
 * One thing at a time. Don't commit unrelated changes together, or a change and a fix at the same time.
 * Make sure that you are committing only the files you need.
 * Make sure your code matches the [[Coding Standards]].
@@ -26,17 +27,17 @@
    bundle exec cucumber features
    bundle exec rspec spec
 
-* When committing, add a changelog entry with a meaningful explanation and the Google Code issue number.
+* When committing, include the [https://otwarchive.atlassian.net/projects/AO3/issues issue number] and [http://chris.beams.io/posts/git-commit/ a meaningful explanation].
 
-* When submitting the pull request, include the issue number in the subject line and a link to the Google Code issue.
+* When submitting the pull request, include the issue number in the subject line and a link to the Jira issue.
 
-* If you have finished fixing a bug or implementing a feature, update the Google Code bug tracking database with the status "SubmittedPullRequest" with the link to the pull request.
+* The Jira issue will update automatically (within an hour) when you submit a pull request to the otwcode/otwarchive repo. If this doesn't happen for some reason, set the issue manually to "Pull Request Submitted" (in the *Workflow* dropdown on the issue) and its status should change to In Review.
 
 * Do something nice for yourself! :)
 
 ==Good Practice==
 
-* Update source frequently
+* Merge with the master branch frequently to catch any conflicts early
 * If you are fixing or changing something without an issue, open one so that your change can be tested and tracked.
 * After you have created a migration and it has been tested, run
  rake schema:dump
