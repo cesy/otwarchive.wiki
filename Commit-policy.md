@@ -1,11 +1,11 @@
-==Scary Legal Stuff==
+## Scary Legal Stuff
 
 * Please be aware that any code you commit to our projects becomes the property of the OTW and will be licensed under [http://creativecommons.org/licenses/GPL/2.0/ The GNU General Public License]. No take-backs. :) Don't commit code if you're not willing for it to be shared forever! 
 * Never commit code you didn't write yourself or code that doesn't have a suitable license. If you are adding code written by someone else (for instance a third-party Rails plugin), it must have been released under a license that is the same or *more* permissive than our own license. Please do specify in your commit message how the plugin is licensed. 
 * Never remove licensing info from code.
 * Never use a decompiler or disassembler to look at proprietary code.
 
-==Commit Rules==
+## Commit Rules
 
 * Start every commit message with the id of [https://otwarchive.atlassian.net/projects/AO3/issues the Jira issue]  you are working on, e.g.: `AO3-99999 Fix typo in work.rb`.
 * One thing at a time. Don't commit unrelated changes together, or a change and a fix at the same time.
@@ -13,7 +13,7 @@
 * Make sure your code matches the [[Coding Standards]].
 * Send in your code as a pull request on GitHub.
 
-==Commit Steps==
+## Commit Steps
 
 * Make sure master is up-to-date first.
    git checkout master 
@@ -35,7 +35,7 @@
 
 * Do something nice for yourself! :)
 
-==Good Practice==
+## Good Practice
 
 * Merge with the master branch frequently to catch any conflicts early
 * If you are fixing or changing something without an issue, open one so that your change can be tested and tracked.
@@ -43,6 +43,6 @@
  rake schema:dump
 and commit the resultant db/schema.rb file
 
-==Merging==
+## Merging
 
 Our code reviewers with merge permissions are ariana-paris, elzj, enigel, sarken, scottsds, shalott, and zz9pzza. Drive-by code review and discussion of anybody else's code is always welcome - we can all learn more - but please remember to keep it constructive.
