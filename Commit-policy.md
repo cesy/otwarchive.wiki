@@ -1,13 +1,13 @@
 ## Scary Legal Stuff
 
-* Please be aware that any code you commit to our projects becomes the property of the OTW and will be licensed under [http://creativecommons.org/licenses/GPL/2.0/ The GNU General Public License]. No take-backs. :) Don't commit code if you're not willing for it to be shared forever! 
+* Please be aware that any code you commit to our projects becomes the property of the OTW and will be licensed under [The GNU General Public License](http://creativecommons.org/licenses/GPL/2.0/). No take-backs. :) Don't commit code if you're not willing for it to be shared forever! 
 * Never commit code you didn't write yourself or code that doesn't have a suitable license. If you are adding code written by someone else (for instance a third-party Rails plugin), it must have been released under a license that is the same or *more* permissive than our own license. Please do specify in your commit message how the plugin is licensed. 
 * Never remove licensing info from code.
 * Never use a decompiler or disassembler to look at proprietary code.
 
 ## Commit Rules
 
-* Start every commit message with the id of [https://otwarchive.atlassian.net/projects/AO3/issues the Jira issue]  you are working on, e.g.: `AO3-99999 Fix typo in work.rb`.
+* Start every commit message with the id of [the Jira issue](https://otwarchive.atlassian.net/projects/AO3/issues) you are working on, e.g.: `AO3-99999 Fix typo in work.rb`.
 * One thing at a time. Don't commit unrelated changes together, or a change and a fix at the same time.
 * Make sure that you are committing only the files you need.
 * Make sure your code matches the [[Coding Standards]].
@@ -27,7 +27,7 @@
    bundle exec cucumber features
    bundle exec rspec spec
 
-* When committing, include the [https://otwarchive.atlassian.net/projects/AO3/issues issue number] and [http://chris.beams.io/posts/git-commit/ a meaningful explanation].
+* When committing, include the [issue number](https://otwarchive.atlassian.net/projects/AO3/issues) and [a meaningful explanation](http://chris.beams.io/posts/git-commit/).
 
 * When submitting the pull request, include the issue number in the subject line and a link to the Jira issue.
 
