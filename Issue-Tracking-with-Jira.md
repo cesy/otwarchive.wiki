@@ -8,7 +8,7 @@ Issues affecting the development of the Archive of Our Own software are tracked 
 | Workflow | The semi-automated process of getting an issue from its creation when it is first created in JIRA to its closure when the code that addresses the issue is deployed to the [live Archive](http://ao3.org) |
 
 ## Workflow overview
-![](https://github.com/otwcode/otwarchive.wiki/blob/master/images/Archive-Workflow-Oct-2015.png)
+[[images/Archive-Workflow-Oct-2015.png]]
 
 | Status | Meaning | Triggered by | Who puts an issue into this state |
 |------|-------------|------------|-----------------------|
