@@ -36,6 +36,7 @@ Other tests fail intermittently, particularly when run on Travis:
 ** <code>cucumber features/bookmarks/bookmark_create.feature:386</code> # Scenario: Editing a bookmark's tags should update the bookmark blurb
 * Collections
 ** <code>cucumber features/collections/collection_anonymity.feature:7</code> # Scenario: Create a hidden collection, add new and existing works to it, reveal works
+** <code>cucumber features/collections/collection_anonymity.feature:161</code> # Scenario: Create an anonymous collection, add new and existing works to it, reveal authors
 ** <code>cucumber features/collections/collection_navigation.feature:4</code> # Scenario: Create a collection and check the links
 * Other B
 ** <code>cucumber features/other_b/series.feature:7</code> # Scenario: Three ways to add a work to a series
