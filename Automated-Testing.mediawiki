@@ -2,10 +2,6 @@ It is critical to write automated tests for as much of your back-end code as pos
 
 Ideally, you will first write tests for your code, and '''then''' write your code. This is called Test-Driven Development (TDD). 
 
-= Code Coverage =
-
-[https://coveralls.io/r/otwcode/otwarchive Coveralls] indicates how much of the codebase is actually being tested.
-
 = Unit Tests =
 
 Use RSpec for unit testing Ruby code. Unit tests match to code functionality and not to features, and run quickly. They are helpful to ensure that you're not changing behavior accidentally when refactoring or adding new functionality, and that your code is working the way you'd expect it to. 
