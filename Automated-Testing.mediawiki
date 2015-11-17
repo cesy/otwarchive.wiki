@@ -18,8 +18,6 @@ We write specification in Cucumber. These specify behavior and are easy to under
 
 They run much more slowly than RSpec; don't introduce too many unnecessary steps, and be mindful of unnecessary database calls!
 
-We use [https://travis-ci.com/ Travis CI] to run tests automatically on pull requests. 
-
 Resources on writing good tests with Cucumber:
 * Coming Soon!
 
@@ -30,6 +28,8 @@ Before you run the automated tests, you may need to prepare your test database u
 You can run all RSpec tests using the command <code>bundle exec spec spec</code>. To run a specific RSpec test, you <code>bundle exec rspec spec/my_model_spec.rb</code>.
 
 To run all Cucumber tests, use the command <code>bundle exec cucumber features</code>. To run only a specific test, use <code>bundle exec cucumber features/my_archive_process.feature</code>. It is also possible to run only a specific scenario within a feature using <code>bundle exec cucumber features/my_archive_process.feature:10</code>, where <code>:10</code> is the line number of the scenario.
+
+We use [https://travis-ci.com/ Travis CI] to run tests automatically on pull requests before and after they're merged. Code that is merged is also tested automatically on [https://codeship.com Codeship] before being automatically deployed to our staging environment. 
 
 = Known Test Failures =
 
