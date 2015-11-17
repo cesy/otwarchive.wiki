@@ -23,9 +23,9 @@ Resources on writing good tests with Cucumber:
 
 = Running Tests =
 
-Before you run the automated tests, you may need to prepare your test database using <code>bundle exec rake db:test prepare</code>. This is usually only necessary the first time you run tests or after running a migration.
+Before you run the automated tests, you may need to prepare your test database using <code>bundle exec rake db:test:prepare</code>. This is usually only necessary the first time you run tests or after running a migration.
 
-* Run all RSpec tests: <code>bundle exec spec spec</code>
+* Run all RSpec tests: <code>bundle exec rspec spec</code>
 * Run a specific RSpec test: <code>bundle exec rspec spec/my_model_spec.rb</code>
 * Run all Cucumber tests: <code>bundle exec cucumber features</code>
 * Run a specific Cucumber test: <code>bundle exec cucumber features/my_archive_process.feature</code>
