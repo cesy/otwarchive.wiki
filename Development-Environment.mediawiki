@@ -193,6 +193,10 @@ In the console paste the command:
 
 Point your browser to http://127.0.0.1:8081/
 
+If you get a "connection denied" message, check your Vagrantfile contains:
+  
+  config.vm.network "forwarded_port", guest: 8081, host: 8081
+
 If you get a "connection denied" message, you may need to configure VirtualBox to forward your port. (This has been an issue under OS X Yosemite in at least one case.) 
 
 * Open VirtualBox on your computer
