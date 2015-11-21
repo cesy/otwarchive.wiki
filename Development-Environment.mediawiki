@@ -193,6 +193,10 @@ In the console paste the command:
 
    1.9.3-p545 :001 > Skin.where("skins.cached = true and not  ( `skins`.`id` = 887 or `skins`.`id` = 890 or id=928 or id=929 ) ").each{|skin| skin.cache!}
 
+=== Filter counts ===
+
+  bundle exec rake Tag:reset_filter_counts
+
 === Browse the Archive ===
 
 Point your browser to http://127.0.0.1:8081/
