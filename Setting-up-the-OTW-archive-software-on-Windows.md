@@ -1,6 +1,8 @@
 
 
-**Note:** The Archive is designed to run on Linux systems, and therefore uses tools and plugins which are specific to Linux. Any future developments to aid caching, scalability etc, will be done with the sole purpose of improving how it works on its Linux production environment. So although as of the end of 2013, it is possible to get it running on Windows, it isn't recommended.
+**Warning: As of 2015, it is no longer possible to run the Archive locally on Windows due to incompatible gems. The recommended procedure on Windows is therefore to use the [Vagrant development environment](https://github.com/otwcode/otwarchive/wiki/Development-Environment).**
+
+#Old Instructions
 
 This document assumes that you are comfortable with the Windows command line and starting/stopping services.
 
